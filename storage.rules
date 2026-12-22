@@ -1,0 +1,30 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        firestore.exists(/databases/(default)/documents/roles_admin/$(request.auth.uid)) ||
+        (request.auth.token.email == 'preranapattnaik4@gmail.com' && request.auth.token.email_verified == true)
+      );
+    }
+
+    match /herStories/{storyId}/{fileName} {
+      allow read: if true;
+      allow create: if storyId.matches('^[a-zA-Z0-9_\\-]{6,128}$')
+        && fileName.matches('^[a-zA-Z0-9_\\-]+\\.(jpg|jpeg|png|webp)$')
+        && request.resource != null
+        && request.resource.size <= 2 * 1024 * 1024
+        && request.resource.contentType.matches('^image/(jpeg|png|webp)$');
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

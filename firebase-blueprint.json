@@ -1,0 +1,132 @@
+{
+  "entities": {
+    "HerStory": {
+      "title": "HerStory",
+      "description": "A community story submitted by a visitor without login and moderated before public publication.",
+      "type": "object",
+      "properties": {
+        "storyId": {
+          "type": "string",
+          "description": "Unique document identifier matching the Firestore path ID.",
+          "minLength": 6,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Story title displayed on cards and story detail pages.",
+          "minLength": 3,
+          "maxLength": 180
+        },
+        "authorName": {
+          "type": "string",
+          "description": "Author name chosen for public attribution once approved.",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "category": {
+          "type": "string",
+          "description": "Editorial category for the story.",
+          "enum": [
+            "My Learning Journey",
+            "My Career Story",
+            "My Entrepreneur Journey",
+            "My Challenges & Comeback",
+            "My Achievements",
+            "My Inspiration",
+            "My Personal Growth",
+            "Women Supporting Women",
+            "Other"
+          ]
+        },
+        "content": {
+          "type": "string",
+          "description": "Strictly sanitized rich-text HTML story body.",
+          "minLength": 20,
+          "maxLength": 30000
+        },
+        "excerpt": {
+          "type": "string",
+          "description": "Plain-text summary excerpt for Story Circle cards.",
+          "maxLength": 400
+        },
+        "wordCount": {
+          "type": "integer",
+          "description": "Computed plain-text word count of the story."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "HTTPS download URL of the optional compressed cover photograph.",
+          "maxLength": 1024
+        },
+        "imageStoragePath": {
+          "type": "string",
+          "description": "Firebase Storage path under herStories/ for cleanup on deletion.",
+          "maxLength": 300
+        },
+        "submittedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the story was submitted."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the story was last updated."
+        },
+        "publishedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when approved and published (null while pending/rejected)."
+        },
+        "status": {
+          "type": "string",
+          "description": "Moderation status governing public visibility.",
+          "enum": ["pending", "approved", "rejected"]
+        },
+        "moderationNotes": {
+          "type": "string",
+          "description": "Internal review notes set by administrators.",
+          "maxLength": 1000
+        },
+        "consentAccepted": {
+          "type": "boolean",
+          "description": "Explicit author consent acknowledging review and public sharing."
+        }
+      },
+      "required": [
+        "storyId",
+        "title",
+        "authorName",
+        "category",
+        "content",
+        "excerpt",
+        "wordCount",
+        "imageUrl",
+        "imageStoragePath",
+        "submittedAt",
+        "updatedAt",
+        "publishedAt",
+        "status",
+        "moderationNotes",
+        "consentAccepted"
+      ]
+    },
+    "RoleAdmin": {
+      "title": "RoleAdmin",
+      "description": "Marker document authorizing an authenticated UID as a platform administrator.",
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "firestore": {
+    "/herStories/{storyId}": {
+      "schema": { "$ref": "#/entities/HerStory" },
+      "description": "Community storytelling submissions and published stories."
+    },
+    "/roles_admin/{userId}": {
+      "schema": { "$ref": "#/entities/RoleAdmin" },
+      "description": "Administrator role lookup collection (managed in Firebase Console only)."
+    }
+  }
+}

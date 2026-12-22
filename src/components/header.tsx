@@ -1,5 +1,6 @@
 "use client";
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import Logo from '@/components/logo';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
@@ -12,12 +13,14 @@ import {
 import { ChevronDown, Menu, Users } from 'lucide-react';
 import React, { useState } from 'react';
 import JoinCommunityDialog from './community/join-community-dialog';
+import { cn } from '@/lib/utils';
 
 const navLinks = [
   { href: '/', label: 'Home' },
   { href: '/sangini-udaan', label: 'Our Program' },
   { href: '/entrepreneur-path', label: 'Entrepreneur Path' },
   { href: '/knowledge-hub', label: 'Knowledge Hub' },
+  { href: '/herstory', label: 'HerStory' },
   { href: '/ai-coaching', label: 'AI Coaching' },
   { href: '/blog', label: 'Our Blogs' },
 ];
@@ -29,9 +32,13 @@ const aboutLinks = [
 ];
 
 export default function Header() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [aboutMobileOpen, setAboutMobileOpen] = useState(false);
   const [communityOpen, setCommunityOpen] = useState(false);
+
+  const isNavActive = (href: string) =>
+    href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`);
 
   return (
     <>
@@ -39,15 +46,24 @@ export default function Header() {
         <div className="container mx-auto flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
           <Logo />
           <nav className="hidden items-center space-x-3 xl:space-x-5 font-medium lg:flex">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="flex items-center gap-2 text-[13px] xl:text-sm text-foreground/80 transition-colors hover:text-primary whitespace-nowrap shrink-0"
-              >
-                {link.label}
-              </Link>
-            ))}
+            {navLinks.map((link) => {
+              const active = isNavActive(link.href);
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  aria-current={active ? 'page' : undefined}
+                  className={cn(
+                    'flex items-center gap-2 text-[13px] xl:text-sm transition-colors whitespace-nowrap shrink-0 py-1 border-b-2',
+                    active
+                      ? 'text-primary font-semibold border-primary'
+                      : 'text-foreground/80 border-transparent hover:text-primary'
+                  )}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
 
             <DropdownMenu>
               <DropdownMenuTrigger className="flex items-center gap-1 text-[13px] xl:text-sm text-foreground/80 transition-colors hover:text-primary whitespace-nowrap shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm py-1">
@@ -93,16 +109,25 @@ export default function Header() {
                 <div className="flex flex-col items-center justify-center min-h-full gap-8 py-10">
                   <Logo />
                   <nav className="flex flex-col gap-4 text-center items-center">
-                    {navLinks.map((link) => (
-                      <Link
-                        key={link.href}
-                        href={link.href}
-                        onClick={() => setOpen(false)}
-                        className="flex items-center gap-2 text-2xl font-medium text-foreground/80 transition-colors hover:text-primary"
-                      >
-                        {link.label}
-                      </Link>
-                    ))}
+                    {navLinks.map((link) => {
+                      const active = isNavActive(link.href);
+                      return (
+                        <Link
+                          key={link.href}
+                          href={link.href}
+                          onClick={() => setOpen(false)}
+                          aria-current={active ? 'page' : undefined}
+                          className={cn(
+                            'flex items-center gap-2 text-2xl font-medium transition-colors',
+                            active
+                              ? 'text-primary font-semibold'
+                              : 'text-foreground/80 hover:text-primary'
+                          )}
+                        >
+                          {link.label}
+                        </Link>
+                      );
+                    })}
                     <div className="flex flex-col items-center gap-2">
                       <button
                         type="button"
