@@ -62,9 +62,6 @@ export default function BecomeAMemberPage() {
   const cardRef = useRef<HTMLDivElement>(null);
   const cardSectionRef = useRef<HTMLDivElement>(null);
 
-  // Unique Member ID
-  const [memberId] = useState(() => `SCHW-2026-${Math.floor(1000 + Math.random() * 9000)}`);
-
   const benefits = [
     { emoji: "💜", title: "Join a global women-in-tech community", desc: "Connect with peers, leaders, and allies worldwide in an inclusive, supportive environment." },
     { emoji: "🤖", title: "Learn Artificial Intelligence & Emerging Technologies", desc: "Master Generative AI, machine learning, prompt engineering, and cutting-edge digital skills." },
@@ -371,18 +368,8 @@ Join the community and grow with us!
                     </div>
 
                     {/* Footer Row */}
-                    <div className="relative z-10 border-t border-emerald-500/30 pt-2 flex items-end justify-between text-[11px]">
-                      <div>
-                        <span className="text-emerald-400 text-[8px] sm:text-[9px] uppercase font-semibold block">Member Since</span>
-                        <span className="font-bold text-white text-xs sm:text-sm">2026</span>
-                      </div>
-                      <div className="text-center">
-                        <span className="text-emerald-400 text-[8px] sm:text-[9px] uppercase font-semibold block">Member ID</span>
-                        <span className="font-mono text-emerald-200 text-xs font-semibold">{memberId}</span>
-                      </div>
-                      <div className="text-right">
-                        <span className="font-bold text-emerald-300 text-xs">www.shecodesherways.com</span>
-                      </div>
+                    <div className="relative z-10 border-t border-emerald-500/30 pt-2 flex items-center justify-center text-[11px]">
+                      <span className="font-bold text-emerald-300 text-xs">www.shecodesherways.com</span>
                     </div>
 
                     {/* CARD NON-FINANCIAL WATERMARK LINE */}

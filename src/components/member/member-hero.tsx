@@ -36,7 +36,7 @@ export default function MemberHero({ onJoinClick, onLearnMoreClick }: MemberHero
     }
   };
 
-  const heroBackgroundImage = "https://www.dropbox.com/scl/fi/lyq1bb14cbwtxwb44hudj/Untitled-design.png?rlkey=247bib80s8a56k51ao1yuzg4b&st=x89tctxz&raw=1";
+  const heroBackgroundImage = "/assets/member-hero-bg.png";
 
   const benefitCards = [
     {
@@ -78,26 +78,24 @@ export default function MemberHero({ onJoinClick, onLearnMoreClick }: MemberHero
   ];
 
   return (
-    <section className="relative w-full bg-[#FCFAF8] text-[#1F1F1F] overflow-hidden py-12 sm:py-16 lg:py-[100px] border-b border-[#5C9E7E]/15">
-      {/* HERO BACKGROUND IMAGE */}
-      <div className="absolute inset-0 z-0">
-        <Image
-          src={heroBackgroundImage}
-          alt="SheCodesHerWays Hero Background"
-          fill
-          priority
-          referrerPolicy="no-referrer"
-          className="object-cover object-center opacity-30 sm:opacity-40"
-        />
-        {/* Soft elegant overlay to ensure WCAG contrast and readability */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#FCFAF8] via-[#FCFAF8]/90 to-[#FCFAF8]/75 sm:via-[#FCFAF8]/85 sm:to-[#FCFAF8]/60 backdrop-blur-[1px]" />
-      </div>
+    <section className="relative w-full bg-white text-[#1F1F1F] overflow-hidden border-b border-[#5C9E7E]/15">
+      {/* HERO BAND (image scoped cleanly to hero area, not stretched over bottom cards) */}
+      <div className="relative w-full bg-white pt-10 pb-8 sm:pt-14 sm:pb-12 lg:py-[72px]">
+        {/* Desktop Full-Clarity Hero Image (left half pure white, right half illustration) */}
+        <div className="hidden lg:block absolute inset-0 z-0 pointer-events-none">
+          <Image
+            src={heroBackgroundImage}
+            alt="Women collaborating in tech"
+            fill
+            priority
+            className="object-contain object-right-bottom"
+          />
+        </div>
 
-      {/* Decorative Blur Orbs */}
-      <div className="absolute top-0 left-0 w-96 h-96 bg-[#F7E8EA]/60 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2 pointer-events-none z-0" />
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-[#5C9E7E]/10 rounded-full blur-3xl translate-x-1/3 translate-y-1/3 pointer-events-none z-0" />
+        {/* Soft Decorative Blur Orbs on left text side */}
+        <div className="absolute top-0 left-0 w-96 h-96 bg-[#F7E8EA]/50 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2 pointer-events-none z-0" />
 
-      <div className="relative z-10 mx-auto max-w-[1280px] px-6 sm:px-8 lg:px-12">
+        <div className="relative z-10 mx-auto max-w-[1280px] px-6 sm:px-8 lg:px-12">
         {/* TOP BAR: Header Placeholders for Logo & Badge */}
         <div className="flex items-center justify-between gap-4 mb-10 sm:mb-14 border-b border-[#5C9E7E]/20 pb-6 backdrop-blur-sm">
           {/* Top Left Corner: Logo Placeholder */}
@@ -134,8 +132,8 @@ export default function MemberHero({ onJoinClick, onLearnMoreClick }: MemberHero
           </motion.div>
         </div>
 
-        {/* HERO CONTENT AREA (No right image card, clean layout over background image) */}
-        <div className="max-w-3xl mx-auto lg:mx-0 py-4 sm:py-8">
+        {/* HERO CONTENT AREA */}
+        <div className="max-w-3xl lg:max-w-[54%] mx-auto lg:mx-0 py-4 sm:py-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -219,8 +217,24 @@ export default function MemberHero({ onJoinClick, onLearnMoreClick }: MemberHero
           </motion.div>
         </div>
 
-        {/* BOTTOM BENEFITS SECTION */}
-        <div id="benefits-section" className="pt-20 sm:pt-28">
+        {/* Mobile / Tablet Illustration Display */}
+        <div className="mt-8 lg:hidden relative w-full h-72 sm:h-96 overflow-hidden rounded-xl">
+          <Image
+            src={heroBackgroundImage}
+            alt="Women collaborating in tech"
+            fill
+            priority
+            className="object-cover object-[88%_bottom]"
+          />
+        </div>
+        </div>
+      </div>
+
+      {/* BOTTOM BENEFITS SECTION */}
+      <div className="relative w-full bg-[#FCFAF8] py-16 sm:py-24 border-t border-[#5C9E7E]/15">
+        <div className="absolute bottom-0 right-0 w-96 h-96 bg-[#5C9E7E]/10 rounded-full blur-3xl translate-x-1/3 translate-y-1/3 pointer-events-none z-0" />
+        <div className="relative z-10 mx-auto max-w-[1280px] px-6 sm:px-8 lg:px-12">
+        <div id="benefits-section">
           <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
             <span className="text-xs font-bold text-[#5C9E7E] uppercase tracking-widest block mb-2">
               Member Experience & Growth
@@ -288,6 +302,7 @@ export default function MemberHero({ onJoinClick, onLearnMoreClick }: MemberHero
           <Heart className="h-5 w-5 text-[#E88AA5] fill-[#E88AA5] animate-pulse" aria-hidden="true" />
         </motion.div>
 
+      </div>
       </div>
     </section>
   );

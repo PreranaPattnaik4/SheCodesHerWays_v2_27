@@ -7,7 +7,7 @@ import Footer from '@/components/footer';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { Bot, MessageSquare, Image as ImageIcon, Code, FileText, ArrowRight, ShieldCheck, CheckCircle2, BrainCircuit, Info, Server, Cpu, Database, Cloud, Code2 } from 'lucide-react';
+import { Bot, MessageSquare, Image as ImageIcon, Code, FileText, ArrowRight, ShieldCheck, CheckCircle2, BrainCircuit, Info, Server, Cpu, Database, Cloud, Code2, Sparkles } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -100,6 +100,39 @@ export default function AiCoachingPage() {
                 </p>
             </div>
         </section>
+
+        {/* Full-screen very transparent frosted-glass overlay (below sticky header so navigation stays accessible) */}
+        <div
+            className="fixed inset-x-0 top-16 bottom-0 z-40 flex items-center justify-center bg-white/15 backdrop-blur-md px-4 py-8"
+            role="status"
+            aria-live="polite"
+        >
+            <div className="w-full max-w-lg rounded-3xl border border-white/60 bg-white/30 px-8 py-10 sm:px-10 sm:py-12 text-center shadow-[0_16px_64px_rgba(0,0,0,0.08)] ring-1 ring-inset ring-white/40 backdrop-blur-xl">
+                <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl border border-white/60 bg-white/40 text-primary shadow-sm">
+                    <Sparkles className="h-7 w-7" />
+                </div>
+                <span className="inline-block rounded-full border border-primary/30 bg-primary/15 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-primary">
+                    Beta
+                </span>
+                <h2 className="mt-4 font-headline text-3xl sm:text-5xl font-bold tracking-tight text-foreground">
+                    Coming Soon...
+                </h2>
+                <p className="mt-4 text-base sm:text-lg leading-relaxed text-foreground/80">
+                    We&apos;re thoughtfully building EmpowerFly AI Coach &amp; Tools to help you learn, create, and grow with confidence. Our beta experience will be available soon — stay tuned!
+                </p>
+                <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+                    <Button asChild size="lg" className="rounded-full shadow-md">
+                        <Link href="/chatbot">
+                            Try EmpowerFly Assistant
+                            <ArrowRight className="ml-2 h-4 w-4" />
+                        </Link>
+                    </Button>
+                    <Button asChild size="lg" variant="outline" className="rounded-full border-white/70 bg-white/40 hover:bg-white/60">
+                        <Link href="/">Back to Home</Link>
+                    </Button>
+                </div>
+            </div>
+        </div>
 
         <section className="container mx-auto px-4 py-20 sm:px-6 lg:px-8">
             <div className="space-y-16">
