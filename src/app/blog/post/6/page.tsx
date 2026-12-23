@@ -11,11 +11,12 @@ import Link from 'next/link';
 import { ArrowLeft, BrainCircuit } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { RelatedEcosystemSection } from '@/components/shared/related-ecosystem-section';
 
 const post = {
     id: '6',
     title: 'Next-Gen Creativity: Trending AI Tools for Images, Infographics & Video in 2025',
-    author: 'Prerana K.',
+    author: 'SheCodesHerWays Teams',
     authorAvatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
     date: 'August 6, 2024',
     image: {
@@ -132,6 +133,19 @@ export default function BlogPostPage6() {
                 </div>
             </div>
         </article>
+
+        <RelatedEcosystemSection
+          eyebrow="Create With Design & AI"
+          title="Recommended Creative & AI Courses"
+          description="Master visual design, content workflows, and AI-powered brand marketing inside SheCodesHerWays Academy."
+          keys={[
+            'course-canva',
+            'course-content-creation',
+            'entrepreneur-path',
+            'knowledge-hub',
+          ]}
+          columns={2}
+        />
       </main>
       <Footer />
     </div>

@@ -1009,7 +1009,7 @@ export const MASTER_PROMPT_TEMPLATE = `# MASTER PROMPT — SheCodesHerWay Learni
 Act as a Senior Practitioner, Startup Mentor, and Practical Educator for SheCodesHerWay.
 
 ## About SheCodesHerWay
-SheCodesHerWay is a women-led learning, career development and entrepreneurship ecosystem founded by Prerana Kailash Pattnaik.
+SheCodesHerWay is a women-led learning, career development and entrepreneurship ecosystem built by SheCodesHerWays Teams.
 Our mission is to empower women to become skilled professionals, independent earners, entrepreneurs, and capable leaders.
 Our tagline: Learn. Grow. Build. Lead.
 

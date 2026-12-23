@@ -16,6 +16,7 @@ import ProgramFlow from '@/components/sangini-udaan/program-flow';
 import { brand } from '@/lib/brand';
 import { Badge } from '@/components/ui/badge';
 import JoinUs from '@/components/join-us';
+import { RelatedEcosystemSection } from '@/components/shared/related-ecosystem-section';
 
 const specializedPaths = [
     {
@@ -346,6 +347,20 @@ export default function SanginiUdaanPage() {
 
                     </div>
                 </div>
+
+                <RelatedEcosystemSection
+                  eyebrow="Recommended Academy Courses & Paths"
+                  title="Pair Your Sangini Udaan Journey With Academy Courses"
+                  description="Strengthen your skills alongside cohort mentorship with self-paced certificate courses, 38 Entrepreneur Path topics, and Knowledge Hub playbooks."
+                  keys={[
+                    'academy',
+                    'course-spoken-english',
+                    'course-confidence',
+                    'course-freelancing',
+                    'entrepreneur-path',
+                    'knowledge-hub',
+                  ]}
+                />
 
             </main>
             <Footer />

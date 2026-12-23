@@ -3,11 +3,13 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import {
+  ArrowRight,
   Award,
   BookOpen,
   CheckCircle2,
   Clock,
   GraduationCap,
+  Rocket,
   Search,
   SlidersHorizontal,
   Star,
@@ -33,9 +35,15 @@ import {
 } from '@/components/ui/sheet';
 import type { AcademyProgressState, Course } from '@/lib/academy/courses-types';
 import {
+  ENTREPRENEUR_STAGES,
+  TOTAL_ENTREPRENEUR_TOPICS,
+} from '@/lib/academy/entrepreneur-topics';
+import { getCourseLessonRouteForTutorial } from '@/lib/academy/courses-data-departments';
+import {
   computeCourseCompletionPercent,
   readAcademyProgress,
 } from '@/lib/academy/progress-store';
+import { RelatedEcosystemSection } from '@/components/shared/related-ecosystem-section';
 import { CourseThumbnail } from './course-thumbnail';
 import { cn } from '@/lib/utils';
 
@@ -138,6 +146,11 @@ function CourseCard({
           </span>
         </div>
 
+        <p className="mt-3 flex items-start gap-1.5 text-xs font-medium text-[#284737]">
+          <Award className="h-3.5 w-3.5 text-primary shrink-0 mt-0.5" />
+          <span className="line-clamp-1">{course.certificateTitle}</span>
+        </p>
+
         <div className="mt-auto pt-4">
           <div className="flex items-center justify-between gap-3 border-t border-[#EFE9E0] pt-3.5 text-xs text-[#5E6B64]">
             <span className="truncate font-semibold text-[#284737]">{course.category}</span>
@@ -160,6 +173,7 @@ export function CourseCatalogClient({
   const [sortBy, setSortBy] = useState<SortOption>('featured');
   const [progressState, setProgressState] = useState<AcademyProgressState | null>(null);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const [activeEntrepreneurStage, setActiveEntrepreneurStage] = useState<string>('stage-01');
 
   useEffect(() => {
     setProgressState(readAcademyProgress());
@@ -190,7 +204,7 @@ export function CourseCatalogClient({
     selectedTags.length > 0;
 
   const featuredCourses = useMemo(
-    () => courses.filter((course) => course.featured),
+    () => courses.filter((course) => course.featured).slice(0, 6),
     [courses]
   );
 
@@ -200,6 +214,7 @@ export function CourseCatalogClient({
       const matchesSearch =
         !q ||
         course.title.toLowerCase().includes(q) ||
+        course.certificateTitle.toLowerCase().includes(q) ||
         course.shortDescription.toLowerCase().includes(q) ||
         course.category.toLowerCase().includes(q) ||
         course.instructor.name.toLowerCase().includes(q) ||
@@ -345,25 +360,37 @@ export function CourseCatalogClient({
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-6 rounded-xl border border-[#E8E0D5] bg-white px-5 py-4 text-sm text-[#46514B] shrink-0">
-              <div>
-                <p className="text-xs uppercase tracking-wider text-[#6B756F]">Courses</p>
-                <p className="font-headline text-2xl font-bold text-[#1F2A24] tabular-nums">
-                  {courses.length}
-                </p>
+            <div className="flex flex-col items-start lg:items-end gap-3 shrink-0">
+              <div className="flex flex-wrap items-center gap-6 rounded-xl border border-[#E8E0D5] bg-white px-5 py-4 text-sm text-[#46514B]">
+                <div>
+                  <p className="text-xs uppercase tracking-wider text-[#6B756F]">Certificate Courses</p>
+                  <p className="font-headline text-2xl font-bold text-[#1F2A24] tabular-nums">
+                    {courses.length}
+                  </p>
+                </div>
+                <div className="h-8 w-px bg-[#E8E0D5]" aria-hidden="true" />
+                <div>
+                  <p className="text-xs uppercase tracking-wider text-[#6B756F]">Entrepreneur Topics</p>
+                  <p className="font-headline text-2xl font-bold text-primary tabular-nums">
+                    {TOTAL_ENTREPRENEUR_TOPICS}
+                  </p>
+                </div>
+                <div className="h-8 w-px bg-[#E8E0D5]" aria-hidden="true" />
+                <div className="flex items-center gap-2">
+                  <Award className="h-5 w-5 text-primary" />
+                  <span className="text-sm font-semibold text-[#1F2A24]">
+                    Free · Official Certificates
+                  </span>
+                </div>
               </div>
-              <div className="h-8 w-px bg-[#E8E0D5]" aria-hidden="true" />
-              <div>
-                <p className="text-xs uppercase tracking-wider text-[#6B756F]">Access</p>
-                <p className="font-headline text-2xl font-bold text-primary">Free</p>
-              </div>
-              <div className="h-8 w-px bg-[#E8E0D5]" aria-hidden="true" />
-              <div className="flex items-center gap-2">
-                <Award className="h-5 w-5 text-primary" />
-                <span className="text-sm font-semibold text-[#1F2A24]">
-                  Shareable Certificates
-                </span>
-              </div>
+              <Link
+                href="/certificate/self-achievement"
+                className="inline-flex items-center gap-2 rounded-lg border border-[#DCE6DF] bg-white px-4 py-2 text-xs font-semibold text-[#284737] hover:border-primary/45 hover:text-primary transition-colors"
+              >
+                <Award className="h-4 w-4 text-[#B8893A]" />
+                <span>Create a Self-Achievement Certificate</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
             </div>
           </div>
         </div>
@@ -412,10 +439,10 @@ export function CourseCatalogClient({
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E8E0D5] pb-4">
                 <div>
                   <h2 className="font-headline text-2xl sm:text-3xl font-bold text-[#1F2A24]">
-                    {hasActiveFilters ? 'Matching Courses' : 'All Academy Courses'}
+                    {hasActiveFilters ? 'Matching Courses' : 'All Certificate Courses'}
                   </h2>
                   <p className="mt-1 text-sm text-[#5E6B64] tabular-nums">
-                    Showing {filteredCourses.length} of {courses.length} courses
+                    Showing {filteredCourses.length} of {courses.length} interactive certificate courses
                   </p>
                 </div>
 
@@ -497,31 +524,198 @@ export function CourseCatalogClient({
                 </div>
               )}
             </div>
-
-            {/* Subtle bridge to existing 10-Department Tutorial Library */}
-            <div className="rounded-2xl border border-[#E8E0D5] bg-[#FAF6EE]/60 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div className="space-y-1">
-                <p className="text-xs font-semibold uppercase tracking-wider text-primary">
-                  Open Tutorial Library
-                </p>
-                <h3 className="font-headline text-xl font-bold text-[#1F2A24]">
-                  Looking for self-serve reference tutorials?
-                </h3>
-                <p className="text-sm text-[#5E6B64]">
-                  Explore our 10-department reference library with 182 quick guides and case studies.
-                </p>
-              </div>
-              <Button
-                asChild
-                variant="outline"
-                className="rounded-lg border-[#C8D8CE] bg-white text-[#284737] hover:bg-[#EBF2EE] shrink-0"
-              >
-                <Link href="/learning-academy">Browse Tutorial Library</Link>
-              </Button>
-            </div>
           </div>
         </div>
       </section>
+
+      {/* Entrepreneur Path — 38 Course Topics Across 6 Stages */}
+      <section
+        id="entrepreneur-path-topics"
+        className="border-t border-[#E8E0D5] bg-[#FAF6EE]/45 py-14 sm:py-16 scroll-mt-24"
+      >
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-[1280px] space-y-8">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div className="max-w-3xl space-y-2">
+              <div className="flex items-center gap-2 text-primary">
+                <Rocket className="h-4 w-4" />
+                <span className="text-xs font-semibold uppercase tracking-[0.2em]">
+                  Entrepreneur Path Curriculum · 6 Stages · {TOTAL_ENTREPRENEUR_TOPICS} Topics
+                </span>
+              </div>
+              <h2 className="font-headline text-3xl sm:text-4xl font-bold text-[#1F2A24]">
+                Entrepreneur Path — 38 Business &amp; AI Course Topics
+              </h2>
+              <p className="text-base sm:text-lg leading-relaxed text-[#4E5A53]">
+                Explore every structured topic from entrepreneurial mindset and idea validation to
+                startup finance, brand identity, and AI-powered business automation. Each topic opens
+                its guided tutorial and pairs with a core Academy certificate course.
+              </p>
+            </div>
+            <Button
+              asChild
+              variant="outline"
+              className="rounded-lg border-[#C8D8CE] bg-white text-[#284737] hover:bg-[#EBF2EE] shrink-0 self-start lg:self-auto"
+            >
+              <Link href="/entrepreneur-path">
+                Open Full Entrepreneur Path
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
+            </Button>
+          </div>
+
+          {/* Stage Selector Tabs */}
+          <div className="flex flex-wrap gap-2">
+            {ENTREPRENEUR_STAGES.map((stage) => {
+              const isActive = activeEntrepreneurStage === stage.id;
+              return (
+                <button
+                  key={stage.id}
+                  type="button"
+                  onClick={() => setActiveEntrepreneurStage(stage.id)}
+                  className={cn(
+                    'rounded-lg border px-3.5 py-2 text-left text-xs font-semibold transition-colors',
+                    isActive
+                      ? 'border-primary bg-primary text-white shadow-xs'
+                      : 'border-[#DCE3DA] bg-white text-[#2D3A33] hover:border-primary/45 hover:text-primary'
+                  )}
+                >
+                  <span className="font-mono">Stage {stage.stageNumber}</span>
+                  <span className="mx-1.5 opacity-60">·</span>
+                  <span>{stage.title}</span>
+                  <span className="ml-1.5 opacity-80 tabular-nums">({stage.modules.length})</span>
+                </button>
+              );
+            })}
+            <button
+              type="button"
+              onClick={() => setActiveEntrepreneurStage('all')}
+              className={cn(
+                'rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors',
+                activeEntrepreneurStage === 'all'
+                  ? 'border-primary bg-primary text-white shadow-xs'
+                  : 'border-[#DCE3DA] bg-white text-[#2D3A33] hover:border-primary/45 hover:text-primary'
+              )}
+            >
+              View All {TOTAL_ENTREPRENEUR_TOPICS} Topics
+            </button>
+          </div>
+
+          {/* Active Stage(s) Content */}
+          <div className="space-y-8">
+            {ENTREPRENEUR_STAGES.filter(
+              (stage) => activeEntrepreneurStage === 'all' || stage.id === activeEntrepreneurStage
+            ).map((stage) => (
+              <div
+                key={stage.id}
+                className="rounded-2xl border border-[#E8E0D5] bg-white p-6 sm:p-8 shadow-sm space-y-6"
+              >
+                <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4 border-b border-[#EFE9E0] pb-5">
+                  <div className="max-w-3xl space-y-1.5">
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#5E6B64]">
+                      <span className="font-mono font-bold uppercase tracking-wider text-primary">
+                        Stage {stage.stageNumber}
+                      </span>
+                      <span aria-hidden="true">·</span>
+                      <span className="tabular-nums">{stage.modules.length} Course Topics</span>
+                      <span aria-hidden="true">·</span>
+                      <span>Deliverable: {stage.deliverable}</span>
+                    </div>
+                    <h3 className="font-headline text-2xl sm:text-3xl font-bold text-[#1F2A24]">
+                      {stage.title}
+                    </h3>
+                    <p className="text-sm sm:text-base leading-relaxed text-[#4E5A53]">
+                      {stage.summary}
+                    </p>
+                  </div>
+
+                  <div className="flex flex-col items-start lg:items-end gap-2.5 shrink-0">
+                    <Link
+                      href={`/courses/${stage.stageCourseSlug}`}
+                      className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-white hover:bg-[#44795C] transition-colors"
+                    >
+                      <Award className="h-3.5 w-3.5" />
+                      <span>Earn Stage {stage.stageNumber} Certificate Course</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                    <p className="text-xs font-medium text-[#284737]">
+                      Credential: <span className="font-semibold">{stage.certificateTitle}</span>
+                    </p>
+                    <div className="flex flex-wrap items-center gap-2">
+                      {stage.recommendedCourses.map((rc) => (
+                        <Link
+                          key={rc.slug}
+                          href={`/courses/${rc.slug}`}
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-[#DCE6DF] bg-[#F1F8F4] px-3 py-1.5 text-xs font-semibold text-[#284737] hover:border-primary/45 hover:text-primary transition-colors"
+                        >
+                          <GraduationCap className="h-3.5 w-3.5 text-primary" />
+                          <span>Pair: {rc.title}</span>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {stage.modules.map((mod) => (
+                    <div
+                      key={mod.id}
+                      className="rounded-xl border border-[#E8E0D5] bg-[#FCFBF8] p-5 flex flex-col justify-between gap-4 hover:border-primary/40 hover:bg-white transition-all"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-2 text-xs text-[#5E6B64] mb-2">
+                          <span className="font-mono font-bold text-primary tabular-nums">
+                            Topic {String(mod.topicNumber).padStart(2, '0')} · {mod.tutorialId}
+                          </span>
+                          <span className="truncate">{mod.departmentLabel}</span>
+                        </div>
+                        <h4 className="font-headline text-lg font-bold text-[#1F2A24] leading-snug">
+                          {mod.title}
+                        </h4>
+                        <p className="mt-1.5 text-sm leading-relaxed text-[#4E5A53]">
+                          {mod.outcome}
+                        </p>
+                      </div>
+
+                      <div className="pt-3 border-t border-[#EFE9E0] flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <Link
+                          href={getCourseLessonRouteForTutorial(mod.tutorialId)}
+                          className="inline-flex items-center font-semibold text-primary hover:underline"
+                        >
+                          Open Lesson
+                          <ArrowRight className="ml-1 h-3.5 w-3.5" />
+                        </Link>
+                        <Link
+                          href={`/courses/${mod.companionCourseSlug}`}
+                          className="font-medium text-[#46514B] hover:text-primary truncate max-w-[175px]"
+                          title={`Related course: ${mod.companionCourseTitle}`}
+                        >
+                          Course: {mod.companionCourseTitle}
+                        </Link>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Related Ecosystem Navigation Cards */}
+      <RelatedEcosystemSection
+        eyebrow="Explore Beyond Courses"
+        title="Connected Learning Pathways Across SheCodesHerWays"
+        description="Pair your certificate courses with mentored cohorts, all 10 tutorial departments, women’s lived stories, and our peer community."
+        keys={[
+          'entrepreneur-path',
+          'learning-academy',
+          'sangini-udaan',
+          'knowledge-hub',
+          'herstory',
+          'community',
+        ]}
+        surface="white"
+      />
     </div>
   );
 }

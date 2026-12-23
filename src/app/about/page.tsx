@@ -23,6 +23,7 @@ import {
 } from "@/components/ui/accordion"
 import LogoIcon from '@/components/logo-icon';
 import Logo from '@/components/logo';
+import { RelatedEcosystemSection } from '@/components/shared/related-ecosystem-section';
 
 const coreValues = [
     { value: "Empowerment", meaning: "Helping women find their voice and independence" },
@@ -264,10 +265,10 @@ export default function AboutPage() {
                                 )}
                                 </div>
                                 <div>
-                                    <h2 className="font-headline text-3xl font-bold">Our Founder</h2>
+                                    <h2 className="font-headline text-3xl font-bold">Our Team</h2>
                                     <p className="mt-2 text-xl font-semibold text-primary">{brand.founder.name}</p>
-                                    <p className='italic text-muted-foreground'>Founder & Head of Platform Development | {brand.name}</p>
-                                    <p className="mt-4 text-foreground/80">A visionary committed to building a world where women can rise with confidence. She believes in equal opportunities, creativity, innovation, emotional empowerment, and community-driven learning. Her leadership blends compassion, courage, and creativity—the true essence of {brand.name}.</p>
+                                    <p className='italic text-muted-foreground'>Leadership &amp; Platform Development | {brand.name}</p>
+                                    <p className="mt-4 text-foreground/80">A dedicated collective committed to building a world where women can rise with confidence. They believe in equal opportunities, creativity, innovation, emotional empowerment, and community-driven learning. Their leadership blends compassion, courage, and creativity—the true essence of {brand.name}.</p>
                                     <div className="mt-4 flex items-center gap-4">
                                         <Link href="https://www.linkedin.com/in/prerana-pattnaik/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="text-muted-foreground hover:text-primary"><Linkedin size={20}/></Link>
                                         <Link href="https://medium.com/@preranakailashpattnaik" target="_blank" rel="noopener noreferrer" aria-label="Medium" className="text-muted-foreground hover:text-primary"><FileText size={20}/></Link>
@@ -542,6 +543,20 @@ export default function AboutPage() {
                         </Accordion>
                     </div>
                 </div>
+
+                <RelatedEcosystemSection
+                  eyebrow="Explore Our Ecosystem"
+                  title="Where to Go Next at SheCodesHerWays"
+                  description="Explore our Academy certificate courses, 38 Entrepreneur Path topics, Sangini Udaan programmes, HerStory, and community."
+                  keys={[
+                    'academy',
+                    'entrepreneur-path',
+                    'sangini-udaan',
+                    'herstory',
+                    'blog',
+                    'member',
+                  ]}
+                />
             </main>
             <Footer />
         </div>

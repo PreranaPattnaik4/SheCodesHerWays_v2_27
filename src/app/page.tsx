@@ -28,6 +28,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion"
 import LogoIcon from '@/components/logo-icon';
+import { RelatedEcosystemSection } from '@/components/shared/related-ecosystem-section';
 
 export default function Home() {
   const chatbotImage = PlaceHolderImages.find((p) => p.id === 'feature-palai');
@@ -222,6 +223,22 @@ export default function Home() {
             </div>
           </div>
         </div>
+        <RelatedEcosystemSection
+          eyebrow="Explore the SheCodesHerWays Ecosystem"
+          title="Learn, Build, Share & Grow With Us"
+          description="Explore self-paced Academy certificates, our 38-topic Entrepreneur Path, Sangini Udaan mentorship, Knowledge Hub guides, HerStory voices, and community spaces."
+          keys={[
+            'academy',
+            'entrepreneur-path',
+            'sangini-udaan',
+            'knowledge-hub',
+            'herstory',
+            'blog',
+            'about',
+            'member',
+            'community',
+          ]}
+        />
         <CommunityVision />
         
         <section className="bg-primary text-primary-foreground py-20">

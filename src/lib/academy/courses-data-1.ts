@@ -4,6 +4,9 @@ export const COURSES_PART_1: Course[] = [
   {
     slug: 'spoken-english-beginner-to-advanced',
     title: 'Spoken English – Beginner to Advanced',
+    certificateTitle: 'Certificate of Completion in Spoken English Fluency',
+    certificateSubtitle: 'Awarded through the SheCodesHerWays Communication track',
+    credentialTier: 'Certificate of Completion',
     shortDescription:
       'Build natural fluency, clear pronunciation, everyday conversational confidence, and workplace speaking skills step by step.',
     fullDescription:
@@ -20,7 +23,7 @@ export const COURSES_PART_1: Course[] = [
     publishedAt: '2026-03-10',
     thumbnail: '/assets/courses/spoken-english.jpg',
     instructor: {
-      name: 'Prerana Kailash Pattnaik',
+      name: 'SheCodesHerWays Teams',
       role: 'Founder & Lead Communication Mentor, SheCodesHerWays Academy',
       bio: 'Mentors women returning to careers and emerging founders on clear, authentic communication across global teams.',
     },
@@ -306,6 +309,9 @@ Test your mastery of phrase chunking, clarity, the PREP framework, and workplace
   {
     slug: 'confidence-building-personality-development',
     title: 'Confidence Building & Personality Development',
+    certificateTitle: 'Certificate of Completion in Leadership & Confidence',
+    certificateSubtitle: 'Awarded through the Personal & Soft Skills Growth track',
+    credentialTier: 'Certificate of Completion',
     shortDescription:
       'Cultivate self-assurance, poised body language, assertive boundaries, and authentic executive presence in every room.',
     fullDescription:
@@ -322,7 +328,7 @@ Test your mastery of phrase chunking, clarity, the PREP framework, and workplace
     publishedAt: '2026-03-18',
     thumbnail: '/assets/courses/confidence-personality.jpg',
     instructor: {
-      name: 'Prerana Kailash Pattnaik',
+      name: 'SheCodesHerWays Teams',
       role: 'Founder & Empowerment Mentor, SheCodesHerWays Academy',
       bio: 'Guides women across career transitions and leadership milestones to rebuild self-belief and step forward with clarity.',
     },

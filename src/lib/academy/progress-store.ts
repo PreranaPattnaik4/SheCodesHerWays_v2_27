@@ -3,10 +3,12 @@ import type {
   Course,
   CourseProgressRecord,
   LessonComment,
+  SelfAchievementRecord,
 } from './courses-types';
 
 const PROGRESS_STORAGE_KEY = 'schw_academy_progress_v1';
 const COMMENTS_STORAGE_KEY = 'schw_academy_comments_v1';
+const SELF_ACHIEVEMENT_STORAGE_KEY = 'schw_academy_self_achievements_v1';
 
 const DEFAULT_STATE: AcademyProgressState = {
   learnerName: '',
@@ -270,6 +272,75 @@ export function addLessonComment(
     const updated = [nextComment, ...existing];
     parsed[key] = updated;
     window.localStorage.setItem(COMMENTS_STORAGE_KEY, JSON.stringify(parsed));
+    return updated;
+  } catch {
+    return [];
+  }
+}
+
+export function generateSelfAchievementId(): string {
+  const hashSource = `self-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+  let hash = 0;
+  for (let i = 0; i < hashSource.length; i += 1) {
+    hash = (hash * 31 + hashSource.charCodeAt(i)) >>> 0;
+  }
+  const partA = hash.toString(36).toUpperCase().padStart(4, '0').slice(0, 4);
+  const rand = Math.floor(1000 + Math.random() * 9000);
+  return `SELF-${partA}-${rand}`;
+}
+
+export function readSelfAchievements(): SelfAchievementRecord[] {
+  if (!isBrowser()) return [];
+  try {
+    const raw = window.localStorage.getItem(SELF_ACHIEVEMENT_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as SelfAchievementRecord[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveSelfAchievement(
+  record: Omit<SelfAchievementRecord, 'id' | 'createdAt' | 'certId'> & {
+    id?: string;
+    certId?: string;
+  }
+): SelfAchievementRecord[] {
+  if (!isBrowser()) return [];
+  try {
+    const existing = readSelfAchievements();
+    const targetId = record.id ?? `sa-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+    const targetCertId = record.certId || generateSelfAchievementId();
+    const nowIso = new Date().toISOString();
+    const normalized: SelfAchievementRecord = {
+      id: targetId,
+      certId: targetCertId,
+      recipientName: record.recipientName.trim() || 'Your Full Name',
+      achievementTitle: record.achievementTitle.trim() || 'Personal Learning Milestone',
+      milestoneCategory: record.milestoneCategory.trim() || 'Self-Directed Growth',
+      affirmationNote:
+        record.affirmationNote.trim() ||
+        'Awarded in recognition of dedication, consistency, and independent skill-building.',
+      effortLabel: record.effortLabel.trim() || 'Self-Paced Milestone',
+      completionDate: record.completionDate || nowIso.slice(0, 10),
+      createdAt: nowIso,
+    };
+    const filtered = existing.filter((item) => item.id !== targetId);
+    const updated = [normalized, ...filtered];
+    window.localStorage.setItem(SELF_ACHIEVEMENT_STORAGE_KEY, JSON.stringify(updated));
+    return updated;
+  } catch {
+    return [];
+  }
+}
+
+export function deleteSelfAchievement(id: string): SelfAchievementRecord[] {
+  if (!isBrowser()) return [];
+  try {
+    const existing = readSelfAchievements();
+    const updated = existing.filter((item) => item.id !== id);
+    window.localStorage.setItem(SELF_ACHIEVEMENT_STORAGE_KEY, JSON.stringify(updated));
     return updated;
   } catch {
     return [];

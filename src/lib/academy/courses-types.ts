@@ -43,6 +43,11 @@ export interface CourseInstructor {
 export interface Course {
   slug: string;
   title: string;
+  certificateTitle: string;
+  certificateSubtitle: string;
+  credentialTier: 'Certificate of Participation' | 'Certificate of Completion' | 'Professional Certificate';
+  entrepreneurStageId?: string;
+  departmentId?: string;
   shortDescription: string;
   fullDescription: string;
   category: string;
@@ -83,3 +88,16 @@ export interface LessonComment {
   text: string;
   createdAt: string;
 }
+
+export interface SelfAchievementRecord {
+  id: string;
+  certId: string;
+  recipientName: string;
+  achievementTitle: string;
+  milestoneCategory: string;
+  affirmationNote: string;
+  effortLabel: string;
+  completionDate: string;
+  createdAt: string;
+}
+

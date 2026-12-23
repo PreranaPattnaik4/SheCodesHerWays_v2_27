@@ -12,7 +12,7 @@ import {
 export const metadata: Metadata = {
   title: 'SheCodesHerWays Academy — Courses & Certificates',
   description:
-    'Explore self-paced courses and earn verified certificates in Spoken English, Confidence Building & Personality Development, Freelancing & Remote Careers, Canva Basics, and Content Creation.',
+    'Explore 21 self-paced certificate courses across Core Skills, all 6 Entrepreneur Path Stages, and all 10 Academy Departments covering 180+ interactive lessons.',
 };
 
 export default function CoursesPage() {

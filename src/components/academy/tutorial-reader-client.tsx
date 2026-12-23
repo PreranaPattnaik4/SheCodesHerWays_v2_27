@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { Department, TutorialItem, getTutorialById } from '@/lib/learning-academy-data';
+import { TUTORIAL_COURSE_MAP } from '@/lib/academy/courses-data-departments';
 import { TutorialLessonContent } from '@/lib/learning-academy-lessons';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
@@ -10,12 +11,14 @@ import {
   AlertTriangle,
   ArrowLeft,
   ArrowRight,
+  Award,
   BookOpen,
   Check,
   CheckCircle2,
   ClipboardList,
   Compass,
   FileText,
+  GraduationCap,
   HelpCircle,
   Layers,
   Lightbulb,
@@ -39,6 +42,7 @@ export default function TutorialReaderClient({
   lesson,
 }: TutorialReaderClientProps) {
   const { toast } = useToast();
+  const mappedCourse = TUTORIAL_COURSE_MAP[tutorial.id];
   const [isCompleted, setIsCompleted] = useState(false);
   const [checkedCriteria, setCheckedCriteria] = useState<Record<number, boolean>>({});
   const [selectedAnswers, setSelectedAnswers] = useState<Record<string, number>>({});
@@ -193,6 +197,35 @@ export default function TutorialReaderClient({
             <span className="font-semibold text-foreground">Target audience:</span>{' '}
             {lesson.targetAudience}
           </p>
+
+          {mappedCourse && (
+            <div className="mt-6 rounded-2xl border border-primary/25 bg-white p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm print:hidden">
+              <div className="space-y-1">
+                <p className="text-xs font-semibold uppercase tracking-wider text-primary flex items-center gap-1.5">
+                  <Award className="h-3.5 w-3.5" />
+                  Part of Certificate Course · {mappedCourse.certificateTitle}
+                </p>
+                <p className="text-sm text-foreground/85">
+                  Track lesson completion, take the graded assessment quiz, and earn your official certificate inside{' '}
+                  <strong className="text-foreground">{mappedCourse.courseTitle}</strong>.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <Button asChild size="sm" className="rounded-full px-5 whitespace-nowrap">
+                  <Link href={`/learn/${mappedCourse.courseSlug}/${mappedCourse.lessonSlug}`}>
+                    <GraduationCap className="mr-1.5 h-4 w-4" />
+                    Open in Lesson Player
+                    <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
+                  </Link>
+                </Button>
+                <Button asChild variant="outline" size="sm" className="rounded-full bg-white whitespace-nowrap">
+                  <Link href={`/courses/${mappedCourse.courseSlug}`}>
+                    Course Details
+                  </Link>
+                </Button>
+              </div>
+            </div>
+          )}
         </div>
       </section>
 

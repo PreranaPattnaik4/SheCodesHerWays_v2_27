@@ -13,12 +13,25 @@ import {
   getAllTutorials,
   getPriorityLaunchTutorials,
 } from '@/lib/learning-academy-data';
+import { ACADEMY_COURSES } from '@/lib/academy/courses-catalog';
+import {
+  COURSES_DEPARTMENTS,
+  getCourseLessonRouteForTutorial,
+  getCourseSlugForDepartment,
+} from '@/lib/academy/courses-data-departments';
+import {
+  ENTREPRENEUR_STAGES,
+  TOTAL_ENTREPRENEUR_TOPICS,
+} from '@/lib/academy/entrepreneur-topics';
+import { RelatedEcosystemSection } from '@/components/shared/related-ecosystem-section';
 import MasterPromptStudio from './master-prompt-studio';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
   ArrowRight,
+  Award,
   CheckCircle2,
+  GraduationCap,
   Search,
 } from 'lucide-react';
 
@@ -177,11 +190,11 @@ export default function LearningAcademyClient() {
                   />
                 </div>
                 <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground tabular-nums">
+                  <span>{ACADEMY_COURSES.length} Certificate Courses</span>
+                  <span aria-hidden="true">·</span>
                   <span>{DEPARTMENTS.length} Departments</span>
                   <span aria-hidden="true">·</span>
-                  <span>{totalTutorials} Practical Tutorials</span>
-                  <span aria-hidden="true">·</span>
-                  <span>4 Learning Phases</span>
+                  <span>{totalTutorials} Course Lessons</span>
                   <span aria-hidden="true">·</span>
                   <span>{completedIds.length} Completed</span>
                 </div>
@@ -337,7 +350,7 @@ export default function LearningAcademyClient() {
               <div className="flex flex-wrap gap-2">
                 {activeJourneyObj.starterTutorialIds.map((tid) => (
                   <Button key={tid} asChild variant="outline" size="sm" className="bg-white">
-                    <Link href={`/learning-academy/tutorial/${tid}`}>{tid}</Link>
+                    <Link href={getCourseLessonRouteForTutorial(tid)}>{tid}</Link>
                   </Button>
                 ))}
               </div>
@@ -385,7 +398,7 @@ export default function LearningAcademyClient() {
                 {AI_BUSINESS_BUILDER_PROGRAMME.deliverables.map((item, idx) => (
                   <Link
                     key={item.title}
-                    href={`/learning-academy/tutorial/${item.tutorialId}`}
+                    href={getCourseLessonRouteForTutorial(item.tutorialId)}
                     className="group rounded-xl border border-border/80 bg-white/90 p-5 hover:border-primary/50 hover:shadow-md transition-all flex flex-col justify-between"
                   >
                     <div>
@@ -403,7 +416,7 @@ export default function LearningAcademyClient() {
                       </p>
                     </div>
                     <div className="mt-3 pt-2.5 border-t border-border/50 flex items-center justify-between text-xs font-semibold text-primary">
-                      <span>Open Linked Tutorial</span>
+                      <span>Open Course Lesson</span>
                       <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
                     </div>
                   </Link>
@@ -456,7 +469,7 @@ export default function LearningAcademyClient() {
                         </td>
                         <td className="py-3.5 px-4 font-semibold text-foreground">
                           <Link
-                            href={`/learning-academy/tutorial/${tut.id}`}
+                            href={getCourseLessonRouteForTutorial(tut.id)}
                             className="hover:text-primary transition-colors flex items-center gap-2"
                           >
                             <span>{tut.title}</span>
@@ -474,7 +487,7 @@ export default function LearningAcademyClient() {
                         </td>
                         <td className="py-3.5 px-4 text-right">
                           <Button asChild size="sm" variant="outline" className="whitespace-nowrap">
-                            <Link href={`/learning-academy/tutorial/${tut.id}`}>
+                            <Link href={getCourseLessonRouteForTutorial(tut.id)}>
                               Open Lesson
                             </Link>
                           </Button>
@@ -564,6 +577,7 @@ export default function LearningAcademyClient() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {DEPARTMENTS.map((dept) => {
                 const isDeptActive = selectedDeptId === dept.id;
+                const deptCourse = COURSES_DEPARTMENTS.find((c) => c.departmentId === dept.id);
                 return (
                   <a
                     key={dept.id}
@@ -572,7 +586,7 @@ export default function LearningAcademyClient() {
                       e.preventDefault();
                       openDepartment(dept.id);
                     }}
-                    className={`group relative overflow-hidden rounded-2xl border backdrop-blur-xl p-6 sm:p-7 transition-all duration-300 flex flex-col justify-between min-h-[185px] ${
+                    className={`group relative overflow-hidden rounded-2xl border backdrop-blur-xl p-6 sm:p-7 transition-all duration-300 flex flex-col justify-between min-h-[195px] ${
                       isDeptActive
                         ? 'border-primary/70 ring-2 ring-primary/35 bg-white/85 -translate-y-0.5 shadow-[0_18px_46px_-6px_rgba(92,158,126,0.36),0_10px_26px_-4px_rgba(232,138,165,0.28),inset_0_1px_2px_rgba(255,255,255,1)]'
                         : 'border-white/85 ring-1 ring-primary/15 bg-white/65 shadow-[0_10px_34px_-6px_rgba(92,158,126,0.22),0_4px_18px_-4px_rgba(232,138,165,0.18),inset_0_1px_1px_rgba(255,255,255,0.95)] hover:-translate-y-1 hover:bg-white/80 hover:ring-primary/35 hover:shadow-[0_18px_46px_-6px_rgba(92,158,126,0.36),0_10px_26px_-4px_rgba(232,138,165,0.28),inset_0_1px_2px_rgba(255,255,255,1)]'
@@ -585,10 +599,10 @@ export default function LearningAcademyClient() {
                     <div className="relative">
                       <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground mb-3">
                         <span className="font-mono font-bold text-primary tracking-wide uppercase">
-                          Department {dept.number} · {dept.phase}
+                          Course {dept.number} · {dept.phase}
                         </span>
                         <span className="tabular-nums font-semibold text-foreground/75">
-                          {dept.tutorials.length} lessons
+                          {dept.tutorials.length} lessons · Certificate
                         </span>
                       </div>
                       <h3 className="font-headline text-xl sm:text-2xl font-bold text-foreground group-hover:text-primary transition-colors leading-snug">
@@ -597,16 +611,16 @@ export default function LearningAcademyClient() {
                       <p className="mt-2.5 text-[17px] sm:text-lg text-foreground/75 leading-relaxed line-clamp-2">
                         {dept.purpose}
                       </p>
-                      {dept.learningOutcomes[0] && (
-                        <p className="mt-2 text-base text-muted-foreground line-clamp-1">
-                          Outcome: {dept.learningOutcomes[0]}
+                      {deptCourse && (
+                        <p className="mt-2 text-sm font-semibold text-[#284737] line-clamp-1">
+                          Credential: {deptCourse.certificateTitle}
                         </p>
                       )}
                     </div>
                     <div className="relative mt-5 pt-3 border-t border-white/70 flex items-center justify-between text-sm font-semibold text-primary">
                       <span>{dept.badgeNote || dept.shortName}</span>
                       <span className="inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                        Explore
+                        Explore Course
                         <ArrowRight className="h-4 w-4" />
                       </span>
                     </div>
@@ -643,7 +657,7 @@ export default function LearningAcademyClient() {
                   >
                   {/* Department Header */}
                   <div className="p-6 sm:p-8 border-b border-border bg-secondary/20">
-                    <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
+                    <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
                       <div>
                         <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground mb-2">
                           <span className="font-mono font-bold text-primary">
@@ -658,7 +672,7 @@ export default function LearningAcademyClient() {
                             </>
                           )}
                           <span aria-hidden="true">·</span>
-                          <span className="tabular-nums">{dept.tutorials.length} tutorials</span>
+                          <span className="tabular-nums">{dept.tutorials.length} lessons + quiz</span>
                         </div>
                         <h3 className="font-headline text-2xl sm:text-3xl font-bold text-foreground">
                           {dept.title}
@@ -668,6 +682,16 @@ export default function LearningAcademyClient() {
                           {dept.purpose}
                         </p>
                       </div>
+
+                      {getCourseSlugForDepartment(dept.id) && (
+                        <Button asChild size="sm" className="rounded-full px-5 shrink-0 self-start">
+                          <Link href={`/courses/${getCourseSlugForDepartment(dept.id)}`}>
+                            <Award className="mr-1.5 h-4 w-4" />
+                            Enroll in Certificate Course
+                            <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
+                          </Link>
+                        </Button>
+                      )}
                     </div>
                     {dept.learningOutcomes && dept.learningOutcomes.length > 0 && (
                       <div className="mt-4 pt-4 border-t border-border/60">
@@ -695,8 +719,8 @@ export default function LearningAcademyClient() {
                     <table className="w-full text-left border-collapse">
                       <thead>
                         <tr className="border-b border-border text-[11px] uppercase tracking-wider text-muted-foreground bg-muted/20">
-                          <th className="py-2.5 px-6 w-28">Tutorial ID</th>
-                          <th className="py-2.5 px-4">Tutorial Title</th>
+                          <th className="py-2.5 px-6 w-28">Lesson ID</th>
+                          <th className="py-2.5 px-4">Course Lesson Title</th>
                           <th className="py-2.5 px-4 w-32">Level</th>
                           <th className="py-2.5 px-4 w-28">Time</th>
                           <th className="py-2.5 px-6 text-right w-36">Action</th>
@@ -705,6 +729,7 @@ export default function LearningAcademyClient() {
                       <tbody className="divide-y divide-border/70 text-sm">
                         {dept.tutorials.map((tut) => {
                           const isDone = completedIds.includes(tut.id);
+                          const lessonHref = getCourseLessonRouteForTutorial(tut.id);
                           return (
                             <tr key={tut.id} className="hover:bg-muted/20 transition-colors">
                               <td className="py-3 px-6 font-mono text-xs font-semibold text-primary whitespace-nowrap">
@@ -712,7 +737,7 @@ export default function LearningAcademyClient() {
                               </td>
                               <td className="py-3 px-4 font-medium text-foreground">
                                 <Link
-                                  href={`/learning-academy/tutorial/${tut.id}`}
+                                  href={lessonHref}
                                   className="hover:text-primary transition-colors inline-flex items-center gap-2"
                                 >
                                   <span>{tut.title}</span>
@@ -732,10 +757,10 @@ export default function LearningAcademyClient() {
                               </td>
                               <td className="py-3 px-6 text-right">
                                 <Link
-                                  href={`/learning-academy/tutorial/${tut.id}`}
+                                  href={lessonHref}
                                   className="inline-flex items-center text-xs font-semibold text-primary hover:underline whitespace-nowrap"
                                 >
-                                  Start Lesson
+                                  Open Lesson
                                   <ArrowRight className="ml-1 h-3.5 w-3.5" />
                                 </Link>
                               </td>
@@ -826,7 +851,123 @@ export default function LearningAcademyClient() {
 
         {/* PART 3, 4 & 8: EDUCATIONAL STANDARD, PHASES, PIPELINE & MASTER PROMPT STUDIO */}
         <MasterPromptStudio />
+
+        {/* CERTIFICATE COURSES & 38 ENTREPRENEUR PATH TOPICS */}
+        <section className="py-16 border-t border-border/60 space-y-10">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div className="max-w-3xl">
+              <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-2 flex items-center gap-2">
+                <Award className="h-4 w-4" />
+                Verified Certificates &amp; Entrepreneur Path
+              </p>
+              <h2 className="font-headline text-3xl sm:text-4xl font-bold text-foreground">
+                SheCodesHerWays Academy Certificate Courses &amp; {TOTAL_ENTREPRENEUR_TOPICS} Business Topics
+              </h2>
+              <p className="text-lg text-muted-foreground mt-2 leading-relaxed">
+                Complete {ACADEMY_COURSES.length} self-paced certificate courses across communication,
+                confidence, freelancing, Canva design, content creation, and all 6 Entrepreneur Path
+                stages ({TOTAL_ENTREPRENEUR_TOPICS} founder topics).
+              </p>
+            </div>
+            <Button asChild size="lg" className="rounded-full px-6 shrink-0 self-start lg:self-auto">
+              <Link href="/courses">
+                Open All {ACADEMY_COURSES.length} Certificate Courses
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
+            </Button>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {ACADEMY_COURSES.map((course) => (
+              <Link
+                key={course.slug}
+                href={`/courses/${course.slug}`}
+                className="group rounded-2xl border border-border bg-white p-5 hover:border-primary/45 hover:shadow-md transition-all flex flex-col justify-between gap-3"
+              >
+                <div>
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary">
+                    <GraduationCap className="h-3.5 w-3.5" />
+                    {course.category}
+                  </span>
+                  <h3 className="font-headline text-lg font-bold text-foreground group-hover:text-primary mt-2 leading-snug">
+                    {course.title}
+                  </h3>
+                  <p className="text-xs font-medium text-[#284737] mt-1.5 line-clamp-1">
+                    {course.certificateTitle}
+                  </p>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    {course.difficulty} · {course.estimatedHours} hrs · {course.credentialTier}
+                  </p>
+                </div>
+                <span className="inline-flex items-center text-xs font-semibold text-primary pt-2 border-t border-border/50">
+                  Start Course
+                  <ArrowRight className="ml-1 h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />
+                </span>
+              </Link>
+            ))}
+          </div>
+
+          <div className="rounded-2xl border border-border bg-white p-6 sm:p-8 space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/60 pb-4">
+              <div>
+                <h3 className="font-headline text-2xl font-bold text-foreground">
+                  Entrepreneur Path — 6 Stages &amp; {TOTAL_ENTREPRENEUR_TOPICS} Topics
+                </h3>
+                <p className="text-sm text-muted-foreground mt-1">
+                  Enroll directly in any Stage Certificate Course or browse the interactive roadmap.
+                </p>
+              </div>
+              <Button asChild variant="outline" size="sm" className="rounded-lg bg-white self-start sm:self-auto">
+                <Link href="/entrepreneur-path">View Full Entrepreneur Path</Link>
+              </Button>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {ENTREPRENEUR_STAGES.map((stage) => (
+                <Link
+                  key={stage.id}
+                  href={`/courses/${stage.stageCourseSlug}`}
+                  className="group rounded-xl border border-border/80 bg-[#FAF6EE]/55 p-4 hover:border-primary/45 hover:bg-white transition-all flex flex-col justify-between gap-2"
+                >
+                  <div>
+                    <p className="text-xs font-mono font-bold text-primary">
+                      Stage {stage.stageNumber} · {stage.modules.length} Topics
+                    </p>
+                    <h4 className="font-headline text-lg font-bold text-foreground group-hover:text-primary mt-1">
+                      {stage.title}
+                    </h4>
+                    <p className="text-xs font-semibold text-[#284737] mt-1">
+                      {stage.certificateTitle}
+                    </p>
+                    <p className="text-xs text-muted-foreground mt-1 line-clamp-2">
+                      {stage.modules.map((m) => m.title).join(' · ')}
+                    </p>
+                  </div>
+                  <span className="inline-flex items-center text-xs font-semibold text-primary pt-1">
+                    Start Stage {stage.stageNumber} Course
+                    <ArrowRight className="ml-1 h-3.5 w-3.5" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
       </div>
+
+      <RelatedEcosystemSection
+        eyebrow="Across SheCodesHerWays"
+        title="Continue Learning, Leading & Connecting"
+        description="Explore certificate courses, Sangini Udaan mentorship cohorts, Knowledge Hub toolkits, HerStory voices, and our member community."
+        keys={[
+          'academy',
+          'entrepreneur-path',
+          'sangini-udaan',
+          'knowledge-hub',
+          'herstory',
+          'member',
+        ]}
+        surface="white"
+      />
     </div>
   );
 }

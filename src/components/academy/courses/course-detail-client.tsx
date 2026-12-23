@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
+  ArrowRight,
   Award,
   BookOpen,
   Check,
@@ -14,6 +15,7 @@ import {
   FileQuestion,
   GraduationCap,
   PlayCircle,
+  Rocket,
   Star,
   User,
   Users,
@@ -27,11 +29,13 @@ import {
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import type { Course, CourseProgressRecord } from '@/lib/academy/courses-types';
+import { getStagesForCourseSlug } from '@/lib/academy/entrepreneur-topics';
 import {
   computeCourseCompletionPercent,
   enrollInCourse,
   getCourseProgress,
 } from '@/lib/academy/progress-store';
+import { RelatedEcosystemSection } from '@/components/shared/related-ecosystem-section';
 import { CourseThumbnail } from './course-thumbnail';
 import { cn } from '@/lib/utils';
 
@@ -42,6 +46,7 @@ interface CourseDetailClientProps {
 export function CourseDetailClient({ course }: CourseDetailClientProps) {
   const router = useRouter();
   const [progress, setProgress] = useState<CourseProgressRecord | null>(null);
+  const relatedStages = getStagesForCourseSlug(course.slug);
 
   const firstLessonSlug = course.modules[0]?.lessons[0]?.slug ?? '';
   const totalLessons = course.modules.reduce((sum, mod) => sum + mod.lessons.length, 0);
@@ -257,6 +262,56 @@ export function CourseDetailClient({ course }: CourseDetailClientProps) {
                 <p className="text-sm font-medium text-[#5E6B64]">{course.instructor.role}</p>
                 <p className="text-base leading-relaxed text-[#46514B]">{course.instructor.bio}</p>
               </div>
+
+              {/* Connected Entrepreneur Path Stages */}
+              {relatedStages.length > 0 && (
+                <div className="rounded-2xl border border-[#DCE6DF] bg-white p-6 sm:p-8 shadow-sm space-y-5">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-wider text-primary flex items-center gap-1.5">
+                        <Rocket className="h-3.5 w-3.5" />
+                        Entrepreneur Path Connection
+                      </p>
+                      <h3 className="font-headline text-2xl font-bold text-[#1F2A24] mt-1">
+                        Apply This Course in the Entrepreneur Path
+                      </h3>
+                    </div>
+                    <Link
+                      href="/entrepreneur-path"
+                      className="inline-flex items-center text-xs font-semibold text-primary hover:underline shrink-0"
+                    >
+                      Explore all 6 stages
+                      <ArrowRight className="ml-1 h-3.5 w-3.5" />
+                    </Link>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {relatedStages.slice(0, 4).map((stage) => (
+                      <Link
+                        key={stage.id}
+                        href={`/entrepreneur-path#${stage.id}`}
+                        className="group rounded-xl border border-[#E8E0D5] bg-[#FAF6EE]/55 p-4 hover:border-primary/45 hover:bg-white transition-all flex flex-col justify-between gap-2"
+                      >
+                        <div>
+                          <p className="text-xs font-mono font-bold text-primary">
+                            Stage {stage.stageNumber} · {stage.modules.length} Topics
+                          </p>
+                          <h4 className="font-headline text-base font-bold text-[#1F2A24] group-hover:text-primary mt-1">
+                            {stage.title}
+                          </h4>
+                          <p className="text-xs leading-relaxed text-[#5E6B64] mt-1 line-clamp-2">
+                            {stage.summary}
+                          </p>
+                        </div>
+                        <span className="inline-flex items-center text-xs font-semibold text-primary pt-1">
+                          Open Stage {stage.stageNumber}
+                          <ArrowRight className="ml-1 h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Right 1/3 Sticky Enrollment Sidebar */}
@@ -358,14 +413,23 @@ export function CourseDetailClient({ course }: CourseDetailClientProps) {
                         {course.studentCount.toLocaleString()}
                       </span>
                     </div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="flex items-center gap-2 text-[#5E6B64]">
+                    <div className="flex items-start justify-between gap-3">
+                      <span className="flex items-center gap-2 text-[#5E6B64] shrink-0">
                         <Award className="h-4 w-4 text-primary" />
                         Credential
                       </span>
-                      <span className="font-semibold text-primary">
-                        Certificate of completion
+                      <span className="font-semibold text-primary text-right">
+                        {course.credentialTier}
                       </span>
+                    </div>
+                    <div className="rounded-xl border border-[#DCE6DF] bg-[#FAF6EE]/80 p-3.5 space-y-1">
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-[#5E6B64]">
+                        Official Certificate Title
+                      </p>
+                      <p className="text-sm font-bold text-[#1F2A24] leading-snug">
+                        {course.certificateTitle}
+                      </p>
+                      <p className="text-xs text-[#5E6B64]">{course.certificateSubtitle}</p>
                     </div>
                   </div>
 
@@ -392,6 +456,21 @@ export function CourseDetailClient({ course }: CourseDetailClientProps) {
           </div>
         </div>
       </section>
+
+      <RelatedEcosystemSection
+        eyebrow="Keep Building"
+        title="More From SheCodesHerWays"
+        description="Continue learning with our 38-topic Entrepreneur Path, flagship cohort program, community forum, and Knowledge Hub."
+        keys={[
+          'academy',
+          'entrepreneur-path',
+          'sangini-udaan',
+          'knowledge-hub',
+          'herstory',
+          'member',
+        ]}
+        surface="white"
+      />
     </div>
   );
 }

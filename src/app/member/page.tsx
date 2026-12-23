@@ -52,6 +52,7 @@ import {
   AlertTriangle,
   ShieldAlert
 } from 'lucide-react';
+import { RelatedEcosystemSection } from '@/components/shared/related-ecosystem-section';
 
 export default function BecomeAMemberPage() {
   const { toast } = useToast();
@@ -530,6 +531,20 @@ Join the community and grow with us!
             </Card>
           </section>
         </div>
+
+        <RelatedEcosystemSection
+          eyebrow="Member Learning Pathways"
+          title="Start Learning & Growing as a Member"
+          description="Put your membership into action with Academy certificate courses, the 38-topic Entrepreneur Path, Sangini Udaan mentorship, and HerStory."
+          keys={[
+            'academy',
+            'entrepreneur-path',
+            'sangini-udaan',
+            'knowledge-hub',
+            'herstory',
+            'blog',
+          ]}
+        />
       </main>
 
       {/* WELCOME POPUP MODAL */}

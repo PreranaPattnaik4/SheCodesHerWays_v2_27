@@ -15,6 +15,7 @@ import { hubCategories, allResources, ResourceItem } from '@/lib/knowledge-hub-d
 import { DEPARTMENTS, getAllTutorials } from '@/lib/learning-academy-data';
 import { cn } from '@/lib/utils';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { RelatedEcosystemSection } from '@/components/shared/related-ecosystem-section';
 
 export default function KnowledgeHubPage() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -101,13 +102,16 @@ export default function KnowledgeHubPage() {
               </div>
               <div className="flex flex-wrap items-center gap-3 shrink-0">
                 <Button asChild size="lg" className="rounded-full px-6">
-                  <Link href="/learning-academy">
+                  <Link href="/courses">
                     Open Learning Academy
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </Link>
                 </Button>
                 <Button asChild size="lg" variant="outline" className="rounded-full">
-                  <Link href="/entrepreneur-path">Explore Entrepreneur Path</Link>
+                  <Link href="/learning-academy">10-Dept Tutorial Library</Link>
+                </Button>
+                <Button asChild size="lg" variant="outline" className="rounded-full">
+                  <Link href="/entrepreneur-path">Entrepreneur Path</Link>
                 </Button>
               </div>
             </div>
@@ -253,6 +257,20 @@ export default function KnowledgeHubPage() {
             </div>
           </div>
         </section>
+
+        <RelatedEcosystemSection
+          eyebrow="Put Resources Into Practice"
+          title="Connect Your Learning Across SheCodesHerWays"
+          description="Turn guides and toolkits into verified skills through our Academy certificate courses, 38 Entrepreneur Path topics, and peer community."
+          keys={[
+            'academy',
+            'entrepreneur-path',
+            'sangini-udaan',
+            'herstory',
+            'blog',
+            'community',
+          ]}
+        />
       </main>
       <Footer />
     </div>

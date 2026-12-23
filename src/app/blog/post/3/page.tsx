@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
+import { RelatedEcosystemSection } from '@/components/shared/related-ecosystem-section';
 
 const post = {
     id: '3',
@@ -118,6 +119,19 @@ export default function BlogPostPage3() {
                 </div>
             </div>
         </article>
+
+        <RelatedEcosystemSection
+          eyebrow="Start Building Today"
+          title="Related Courses, Tutorials & Programmes"
+          description="Keep building with our 10-department Tutorial Library, Entrepreneur Path, Knowledge Hub coding roadmaps, and Sangini Udaan."
+          keys={[
+            'learning-academy',
+            'entrepreneur-path',
+            'knowledge-hub',
+            'sangini-udaan',
+          ]}
+          columns={2}
+        />
       </main>
       <Footer />
     </div>

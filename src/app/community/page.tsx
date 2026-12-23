@@ -5,6 +5,7 @@ import Footer from '@/components/footer';
 import { Button } from '@/components/ui/button';
 import { PlusCircle } from 'lucide-react';
 import ForumPostCard from '@/components/community/forum-post-card';
+import { RelatedEcosystemSection } from '@/components/shared/related-ecosystem-section';
 
 const forumPosts = [
   {
@@ -62,6 +63,20 @@ export default function CommunityPage() {
                 ))}
             </div>
         </div>
+
+        <RelatedEcosystemSection
+          eyebrow="Grow Alongside Peers"
+          title="Recommended Learning & Community Spaces"
+          description="Pair peer discussions with certificate courses, the Entrepreneur Path, Knowledge Hub guides, HerStory, and official membership."
+          keys={[
+            'academy',
+            'entrepreneur-path',
+            'sangini-udaan',
+            'herstory',
+            'blog',
+            'member',
+          ]}
+        />
       </main>
       <Footer />
     </div>

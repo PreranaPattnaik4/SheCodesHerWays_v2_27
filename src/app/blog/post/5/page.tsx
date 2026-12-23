@@ -10,11 +10,12 @@ import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
+import { RelatedEcosystemSection } from '@/components/shared/related-ecosystem-section';
 
 const post = {
     id: '5',
     title: '𝐌𝐲 𝐆𝐨𝐨𝐠𝐥𝐞 𝐒𝐭𝐚𝐫𝐭𝐮𝐩 𝐒𝐜𝐡𝐨𝐨𝐥: 𝐏𝐫𝐨𝐦𝐩𝐭 𝐭𝐨 𝐏𝐫𝐨𝐭𝐨𝐭𝐲𝐩𝐞 𝐉𝐨𝐮𝐫𝐧𝐞𝐲!',
-    author: 'Prerana K.',
+    author: 'SheCodesHerWays Teams',
     authorAvatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
     date: 'August 5, 2024',
     image: {
@@ -114,6 +115,19 @@ export default function BlogPostPage5() {
                 </div>
             </div>
         </article>
+
+        <RelatedEcosystemSection
+          eyebrow="From Prompt to Prototype"
+          title="Turn Ideas Into Projects With Related Courses"
+          description="Continue your founder journey with the 38-topic Entrepreneur Path, Freelancing & Remote Careers, Tutorial Library, and Knowledge Hub."
+          keys={[
+            'entrepreneur-path',
+            'course-freelancing',
+            'learning-academy',
+            'knowledge-hub',
+          ]}
+          columns={2}
+        />
       </main>
       <Footer />
     </div>

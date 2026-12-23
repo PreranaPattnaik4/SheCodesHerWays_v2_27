@@ -8,6 +8,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { Badge } from '@/components/ui/badge';
 import { BookOpen, BrainCircuit, Code, Cpu, Eye, FileText, Heart, Lightbulb, Lock, Pilcrow, Projector, Rocket, Scale, Sparkles, UserCheck, Users, Zap, Bell, CheckCircle2 } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
+import { RelatedEcosystemSection } from '@/components/shared/related-ecosystem-section';
 
 const tracks = [
     {
@@ -300,6 +301,20 @@ export default function ProgramSyllabusPage() {
                         </div>
                     </div>
                 </section>
+
+                <RelatedEcosystemSection
+                  eyebrow="Self-Paced Track Companions"
+                  title="Start With Related SheCodesHerWays Academy Courses"
+                  description="Match your chosen Sangini Udaan specialization track with certificate courses and interactive founder modules."
+                  keys={[
+                    'academy',
+                    'course-canva',
+                    'course-content-creation',
+                    'course-confidence',
+                    'entrepreneur-path',
+                    'knowledge-hub',
+                  ]}
+                />
             </main>
             <Footer />
         </div>

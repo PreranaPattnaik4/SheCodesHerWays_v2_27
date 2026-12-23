@@ -6,8 +6,8 @@ export const brand = {
   programName: "Sangini Udaan : EmpowerFly",
   programTagline: "Empower Her to Fly Beyond Limits.",
   founder: {
-    name: "Prerana Kailash Pattnaik",
-    bio: "Prerana Kailash Pattnaik is a visionary leader with a passion for bridging gender gaps in technology and creativity. Her leadership reflects courage, innovation, and a deep commitment to inclusivity, inspiring a new generation of women to pursue their dreams fearlessly.",
+    name: "SheCodesHerWays Teams",
+    bio: "SheCodesHerWays Teams is a collective of dedicated leaders, educators, and builders passionate about bridging gender gaps in technology and creativity. Together, their work reflects courage, innovation, and a deep commitment to inclusivity, inspiring a new generation of women to pursue their dreams fearlessly.",
   },
   website: "www.shecodesherways.com",
   email: "contact@shecodesherways.com",

@@ -11,11 +11,12 @@ import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import { brand } from '@/lib/brand';
 import { Separator } from '@/components/ui/separator';
+import { RelatedEcosystemSection } from '@/components/shared/related-ecosystem-section';
 
 const post = {
     id: '4',
     title: `${brand.name}: Where Women Build Their Path, Lead Their Way, and Leave Their Mark`,
-    author: 'Prerana K.',
+    author: 'SheCodesHerWays Teams',
     authorAvatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
     date: 'August 1, 2024',
     image: PlaceHolderImages.find((p) => p.id === 'hero-background'),
@@ -180,9 +181,9 @@ export default function BlogPostPage4() {
                     <Separator className="my-12" />
 
                     <section className="space-y-6">
-                        <h2>A Note of Gratitude to Our Founder</h2>
-                        <p><strong>Founder: Prerana Kailash Pattnaik</strong></p>
-                        <p>{brand.name} exists because of a belief — that every woman deserves the opportunity to rise. As the founder and developer, Prerana Kailash Pattnaik built more than a platform. She built a community, a vision, and a pathway for women to discover their strength, skills, and wings. From idea to impact, her dedication transformed a dream into a living ecosystem of empowerment.</p>
+                        <h2>A Note of Gratitude to Our Team</h2>
+                        <p><strong>Built by: SheCodesHerWays Teams</strong></p>
+                        <p>{brand.name} exists because of a belief — that every woman deserves the opportunity to rise. SheCodesHerWays Teams built more than a platform. They built a community, a vision, and a pathway for women to discover their strength, skills, and wings. From idea to impact, their dedication transformed a dream into a living ecosystem of empowerment.</p>
                     </section>
                     
                     <Separator className="my-12" />
@@ -225,6 +226,19 @@ export default function BlogPostPage4() {
                 </div>
             </div>
         </article>
+
+        <RelatedEcosystemSection
+          eyebrow="Step Into the Ecosystem"
+          title="Explore Courses, Programmes & Community"
+          description="Ready to take your next step? Browse Academy certificate courses, join Sangini Udaan, read HerStory, or claim your membership card."
+          keys={[
+            'academy',
+            'sangini-udaan',
+            'herstory',
+            'member',
+          ]}
+          columns={2}
+        />
       </main>
       <Footer />
     </div>

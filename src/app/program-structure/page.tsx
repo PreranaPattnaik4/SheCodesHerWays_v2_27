@@ -9,6 +9,7 @@ import Link from 'next/link';
 import { ArrowLeft, Award, BookOpen, Calendar, Clock, Disc, GitBranch, Goal, Heart, Lightbulb, Mic, Projector, Rocket, Sparkles, Star, Users, Zap, Bell } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import { Badge } from '@/components/ui/badge';
+import { RelatedEcosystemSection } from '@/components/shared/related-ecosystem-section';
 
 const scheduleDetails = [
     {
@@ -298,6 +299,20 @@ export default function ProgramStructurePage() {
 
                     </div>
                 </section>
+
+                <RelatedEcosystemSection
+                  eyebrow="Connected Courses & Resources"
+                  title="Prepare for Every Phase With Academy Courses"
+                  description="Explore Spoken English, Confidence Building, Freelancing, and the 38-topic Entrepreneur Path before or during your cohort."
+                  keys={[
+                    'academy',
+                    'entrepreneur-path',
+                    'sangini-udaan',
+                    'knowledge-hub',
+                    'herstory',
+                    'community',
+                  ]}
+                />
             </main>
             <Footer />
         </div>

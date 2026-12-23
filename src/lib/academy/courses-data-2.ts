@@ -4,6 +4,9 @@ export const COURSES_PART_2: Course[] = [
   {
     slug: 'certificate-in-freelancing-remote-careers',
     title: 'Certificate in Freelancing & Remote Careers',
+    certificateTitle: 'Certificate in Freelancing & Remote Careers',
+    certificateSubtitle: 'Awarded through the SheCodesHerWays Career Readiness track',
+    credentialTier: 'Certificate of Completion',
     shortDescription:
       'Launch a sustainable independent career: package your services, craft winning client proposals, price fairly, and thrive remotely.',
     fullDescription:
@@ -20,7 +23,7 @@ export const COURSES_PART_2: Course[] = [
     publishedAt: '2026-04-02',
     thumbnail: '/assets/courses/freelancing-remote.jpg',
     instructor: {
-      name: 'Prerana Kailash Pattnaik',
+      name: 'SheCodesHerWays Teams',
       role: 'Founder & Remote Career Strategist, SheCodesHerWays Academy',
       bio: 'Helps women build location-independent careers and sustainable digital service businesses.',
     },
@@ -274,6 +277,9 @@ Verify your mastery of service positioning, starter portfolios, package pricing,
   {
     slug: 'canva-basics',
     title: 'Canva Basics',
+    certificateTitle: 'Certificate of Completion in Canva Visual Design',
+    certificateSubtitle: 'Awarded through the Design & Creative Tools track',
+    credentialTier: 'Certificate of Completion',
     shortDescription:
       'Design clean social graphics, presentations, brand kits, and printable layouts in Canva—even with zero prior design background.',
     fullDescription:
@@ -290,7 +296,7 @@ Verify your mastery of service positioning, starter portfolios, package pricing,
     publishedAt: '2026-04-08',
     thumbnail: '/assets/courses/canva-basics.jpg',
     instructor: {
-      name: 'Prerana Kailash Pattnaik',
+      name: 'SheCodesHerWays Teams',
       role: 'Design & Brand Educator, SheCodesHerWays Academy',
       bio: 'Teaches practical, accessible visual communication to founders, educators, and emerging creators.',
     },
@@ -520,6 +526,9 @@ Review your knowledge of grids, font pairing, the 60-30-10 color rule, carousel 
   {
     slug: 'content-creation',
     title: 'Content Creation',
+    certificateTitle: 'Certificate of Completion in Digital Content Creation',
+    certificateSubtitle: 'Awarded through the Creative & Content Entrepreneurs track',
+    credentialTier: 'Certificate of Completion',
     shortDescription:
       'Master storytelling hooks, short-form video scripting, LinkedIn and Instagram content pillars, and a sustainable creator calendar.',
     fullDescription:
@@ -536,7 +545,7 @@ Review your knowledge of grids, font pairing, the 60-30-10 color rule, carousel 
     publishedAt: '2026-04-12',
     thumbnail: '/assets/courses/content-creation.jpg',
     instructor: {
-      name: 'Prerana Kailash Pattnaik',
+      name: 'SheCodesHerWays Teams',
       role: 'Founder & Digital Storytelling Mentor, SheCodesHerWays Academy',
       bio: 'Empowers women creators, freelancers, and founders to share ideas with clarity, warmth, and consistency.',
     },

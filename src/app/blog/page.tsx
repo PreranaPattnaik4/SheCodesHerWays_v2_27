@@ -9,12 +9,13 @@ import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { RelatedEcosystemSection } from '@/components/shared/related-ecosystem-section';
 
 const blogPosts = [
   {
     id: '5',
     title: '𝐌𝐲 𝐆𝐨𝐨𝐠𝐥𝐞 𝐒𝐭𝐚𝐫𝐭𝐮𝐩 𝐒𝐜𝐡𝐨𝐨𝐥: 𝐏𝐫𝐨𝐦𝐩𝐭 𝐭𝐨 𝐏𝐫𝐨𝐭𝐨𝐭𝐲𝐩𝐞 𝐉𝐨𝐮𝐫𝐧𝐞𝐲!',
-    author: 'Prerana K.',
+    author: 'SheCodesHerWays Teams',
     date: 'August 5, 2024',
     excerpt: 'Every startup begins with an idea. Mine began with a prompt. This blog is a reflection of my startup-building journey — how I moved from thinking about ideas to actually prototyping and shipping them...',
     image: {
@@ -27,7 +28,7 @@ const blogPosts = [
   {
     id: '4',
     title: 'SheCodesHerWay: Where Women Build Their Path, Lead Their Way, and Leave Their Mark',
-    author: 'Prerana K.',
+    author: 'SheCodesHerWays Teams',
     date: 'August 1, 2024',
     excerpt: 'Every movement begins with a spark — a spark of courage, vision, and hope. SheCodesHerWay was born from such a spark. A dream to create a space where women don’t just learn skills, but rise with confidence.',
     image: PlaceHolderImages.find((p) => p.id === 'hero-background'),
@@ -45,7 +46,7 @@ const blogPosts = [
   {
     id: '1',
     title: 'The Power of Mentorship for Women in Tech',
-    author: 'Prerana K.',
+    author: 'SheCodesHerWays Teams',
     date: 'July 25, 2024',
     excerpt: 'Mentorship can be a game-changer for women navigating the tech industry. In this post, we explore the profound impact of having a mentor and how it can accelerate your career growth and build confidence.',
     image: PlaceHolderImages.find((p) => p.id === 'program-mentorship'),
@@ -54,7 +55,7 @@ const blogPosts = [
   {
     id: '6',
     title: 'Next-Gen Creativity: Trending AI Tools for Images, Infographics & Video in 2025',
-    author: 'Prerana K.',
+    author: 'SheCodesHerWays Teams',
     date: 'August 6, 2024',
     excerpt: 'The digital content landscape is evolving faster than ever. AI no longer just writes text — it generates stunning visuals, infographics, and cinematic videos...',
     image: {
@@ -123,6 +124,20 @@ export default function BlogPage() {
                 ))}
             </div>
         </div>
+
+        <RelatedEcosystemSection
+          eyebrow="Turn Insights Into Action"
+          title="Explore Related Courses & Programmes"
+          description="Put the ideas from our blog into practice with self-paced Academy certificates, 38 Entrepreneur Path topics, and Sangini Udaan."
+          keys={[
+            'academy',
+            'entrepreneur-path',
+            'sangini-udaan',
+            'knowledge-hub',
+            'herstory',
+            'community',
+          ]}
+        />
       </main>
       <Footer />
     </div>

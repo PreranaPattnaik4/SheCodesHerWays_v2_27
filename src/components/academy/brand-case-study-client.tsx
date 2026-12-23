@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { RealBrandItem, REAL_BRANDS, getTutorialById } from '@/lib/learning-academy-data';
+import { getCourseLessonRouteForTutorial } from '@/lib/academy/courses-data-departments';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, ArrowRight, CheckCircle2, ClipboardList, Layers, Printer } from 'lucide-react';
 
@@ -200,13 +201,13 @@ export default function BrandCaseStudyClient({ brandItem }: { brandItem: RealBra
 
             <div className="pt-4 border-t border-border/70 space-y-3">
               <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                Pair With Core Tutorials
+                Pair With Course Lessons
               </p>
               <div className="space-y-2">
                 {relatedTutorials.map((item) => (
                   <Link
                     key={item.tutorial.id}
-                    href={`/learning-academy/tutorial/${item.tutorial.id}`}
+                    href={getCourseLessonRouteForTutorial(item.tutorial.id)}
                     className="flex items-center justify-between text-sm font-medium text-foreground hover:text-primary transition-colors py-1"
                   >
                     <span>

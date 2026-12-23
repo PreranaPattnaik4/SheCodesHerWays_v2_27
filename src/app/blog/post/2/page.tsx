@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
+import { RelatedEcosystemSection } from '@/components/shared/related-ecosystem-section';
 
 const post = {
     id: '2',
@@ -109,6 +110,19 @@ export default function BlogPostPage2() {
                 </div>
             </div>
         </article>
+
+        <RelatedEcosystemSection
+          eyebrow="Build Unshakeable Confidence"
+          title="Recommended Courses & Stories"
+          description="Rewire imposter thoughts with Confidence Building, Spoken English fluency, real women’s stories in HerStory, and Sangini Udaan."
+          keys={[
+            'course-confidence',
+            'course-spoken-english',
+            'herstory',
+            'sangini-udaan',
+          ]}
+          columns={2}
+        />
       </main>
       <Footer />
     </div>

@@ -1,8 +1,15 @@
 import type { Course, CourseLesson, CourseModule } from './courses-types';
 import { COURSES_PART_1 } from './courses-data-1';
 import { COURSES_PART_2 } from './courses-data-2';
+import { COURSES_STAGES } from './courses-data-stages';
+import { COURSES_DEPARTMENTS } from './courses-data-departments';
 
-export const ACADEMY_COURSES: Course[] = [...COURSES_PART_1, ...COURSES_PART_2];
+export const ACADEMY_COURSES: Course[] = [
+  ...COURSES_PART_1,
+  ...COURSES_PART_2,
+  ...COURSES_STAGES,
+  ...COURSES_DEPARTMENTS,
+];
 
 export function getCourseBySlug(slug: string): Course | undefined {
   return ACADEMY_COURSES.find((course) => course.slug === slug);

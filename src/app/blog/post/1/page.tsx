@@ -11,11 +11,12 @@ import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
+import { RelatedEcosystemSection } from '@/components/shared/related-ecosystem-section';
 
 const post = {
     id: '1',
     title: 'The Power of Mentorship for Women in Tech',
-    author: 'Prerana K.',
+    author: 'SheCodesHerWays Teams',
     authorAvatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
     date: 'July 25, 2024',
     image: PlaceHolderImages.find((p) => p.id === 'program-mentorship'),
@@ -99,6 +100,19 @@ export default function BlogPostPage() {
                 </div>
             </div>
         </article>
+
+        <RelatedEcosystemSection
+          eyebrow="Related Courses & Programmes"
+          title="Grow With Mentorship & Academy Courses"
+          description="Continue from this mentorship article into Confidence Building, Sangini Udaan cohorts, and our peer community."
+          keys={[
+            'course-confidence',
+            'sangini-udaan',
+            'community',
+            'member',
+          ]}
+          columns={2}
+        />
       </main>
       <Footer />
     </div>

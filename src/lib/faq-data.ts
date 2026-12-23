@@ -17,7 +17,7 @@ export const faqData: FaqCategory[] = [
         questions: [
             {
                 question: "What is SheCodesHerWays?",
-                answer: "SheCodesHerWays is a women-led empowerment startup and platform founded by Prerana Kailash Pattnaik. Its mission is to help women build their path, lead their way, and leave their mark by providing resources for growth in technology, creativity, entrepreneurship, leadership, and emotional strength.",
+                answer: "SheCodesHerWays is a women-led empowerment startup and platform built by SheCodesHerWays Teams. Its mission is to help women build their path, lead their way, and leave their mark by providing resources for growth in technology, creativity, entrepreneurship, leadership, and emotional strength.",
             },
             {
                 question: "What this platform is all about?",
@@ -28,12 +28,12 @@ export const faqData: FaqCategory[] = [
                 answer: "Our mission is to empower women with digital learning, mentorship, leadership development, and emotional strength, while building a global community that celebrates creativity, collaboration, and courage. Our vision is to create a world where every woman has the resources, opportunities, and confidence to step into her fullest potential.",
             },
             {
-                question: "Who is the founder of SheCodesHerWays?",
-                answer: "SheCodesHerWays was founded by Prerana Kailash Pattnaik. As the founder and developer, she built more than just a platform—she created a community and a vision for women to discover their strength and skills. Her leadership blends compassion, courage, and a deep commitment to empowering women to pursue their dreams fearlessly.",
+                question: "Who is behind SheCodesHerWays?",
+                answer: "SheCodesHerWays was created by SheCodesHerWays Teams. Together, they built more than just a platform—they created a community and a vision for women to discover their strength and skills. Their leadership blends compassion, courage, and a deep commitment to empowering women to pursue their dreams fearlessly.",
             },
             {
-                question: "What is the founder's role in platform development?",
-                answer: "As the Head of Platform Development, Prerana is the sole developer responsible for the platform's architecture, full-stack development, and AI integration, shaping its technical vision and execution."
+                question: "What is the team's role in platform development?",
+                answer: "SheCodesHerWays Teams leads the platform's architecture, full-stack development, curriculum design, and AI integration, shaping its technical vision and execution."
             },
             {
                 question: "What are the core values of the organization?",
