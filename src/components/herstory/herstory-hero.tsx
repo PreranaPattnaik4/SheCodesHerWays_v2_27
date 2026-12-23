@@ -69,18 +69,17 @@ export function HerStoryHero({
           </div>
 
           <div className="lg:col-span-6">
-            <figure className="relative mx-auto max-w-xl">
-              <div className="overflow-hidden rounded-2xl border border-[#E8E0D5] bg-white shadow-sm">
-                <div className="relative aspect-[4/3] w-full">
-                  <Image
-                    src="/assets/herstory-hero.jpg"
-                    alt="Three diverse women collaborating, writing stories, and supporting one another around a warm table"
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover"
-                  />
-                </div>
+            <figure className="relative mx-auto max-w-[520px]">
+              <div className="overflow-hidden rounded-2xl border border-[#E8E0D5] bg-[#FAF6EE] shadow-sm">
+                <Image
+                  src="/assets/herstory-hero.webp"
+                  alt="Illustrated collage of nine diverse women—The Musician, The Scientist, The Baker, The Writer, The Mentor, The Architect, The Botanist, The Changemaker, and The Stargazer"
+                  width={960}
+                  height={1051}
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 520px"
+                  className="w-full h-auto block"
+                />
               </div>
               <figcaption className="mt-3 text-center text-xs font-headline italic text-[#6B756F]">
                 Your Story Matters. Your Journey Inspires. Together, We Rise.

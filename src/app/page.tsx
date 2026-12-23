@@ -12,12 +12,11 @@ import Faq from '@/components/faq';
 import WhatWeOffer from '@/components/home/what-we-offer';
 import StartupSchool from '@/components/home/startup-school';
 import Features from '@/components/home/features';
-import { Github, Linkedin, Twitter, Handshake, Bot, Mail, Users, User, Rocket, UserCheck, ArrowRight } from 'lucide-react';
+import { Github, Linkedin, Twitter, Handshake, Bot, Mail, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { brand } from '@/lib/brand';
 import CommunityVision from '@/components/home/community-vision';
 import { Button } from '@/components/ui/button';
-import AiPoweredSupport from '@/components/home/ai-powered-support';
 import ProgramFlow from '@/components/sangini-udaan/program-flow';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import Image from 'next/image';
@@ -32,10 +31,6 @@ import LogoIcon from '@/components/logo-icon';
 
 export default function Home() {
   const chatbotImage = PlaceHolderImages.find((p) => p.id === 'feature-palai');
-  const inclusiveImage1 = PlaceHolderImages.find((p) => p.id === 'inclusive-approach-1');
-  const inclusiveImage2 = PlaceHolderImages.find((p) => p.id === 'inclusive-approach-2');
-  const inclusiveImage3 = PlaceHolderImages.find((p) => p.id === 'inclusive-approach-3');
-  const inclusiveImage4 = PlaceHolderImages.find((p) => p.id === 'inclusive-approach-4');
 
 
   return (
@@ -54,11 +49,6 @@ export default function Home() {
             <div id="what-we-offer" className="rounded-xl py-12 relative overflow-hidden scroll-mt-24">
                 <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/10 via-white/0 to-white/0"></div>
                 <WhatWeOffer />
-            </div>
-            <Separator />
-            <div id="ai-support" className="rounded-xl py-12 relative overflow-hidden scroll-mt-24">
-                <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/10 via-white/0 to-white/0"></div>
-                <AiPoweredSupport />
             </div>
             <Separator />
             <div id="startup-school" className="rounded-xl py-12 relative overflow-hidden">
@@ -164,69 +154,6 @@ export default function Home() {
                 <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/10 via-white/0 to-white/0"></div>
                 <Features />
             </div>
-            <Separator />
-            <section className="rounded-xl py-12 relative overflow-hidden scroll-mt-24">
-              <div className="text-center mb-12">
-                <h2 className="font-headline text-3xl font-bold md:text-4xl">Our Inclusive Approach</h2>
-                <p className="mt-4 max-w-3xl mx-auto text-xl leading-relaxed text-foreground/80">
-                  Building an ecosystem where everyone has a place to grow and contribute.
-                </p>
-              </div>
-              <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 items-stretch">
-                <Card className="flex flex-col shadow-lg">
-                  {inclusiveImage1 && (
-                    <div className="relative h-56 w-full">
-                      <Image src={inclusiveImage1.imageUrl} alt={inclusiveImage1.description} fill className="object-cover" data-ai-hint={inclusiveImage1.imageHint}/>
-                    </div>
-                  )}
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2"><Users className="text-primary"/>For Our Core Team</CardTitle>
-                  </CardHeader>
-                  <CardContent className="flex-grow">
-                    <p className="text-[17px] md:text-lg leading-relaxed text-foreground/80">We welcome both women and men to join as Core Team Members and Mentors, contributing their skills to grow the platform.</p>
-                  </CardContent>
-                </Card>
-                 <Card className="flex flex-col shadow-lg">
-                  {inclusiveImage2 && (
-                    <div className="relative h-56 w-full">
-                      <Image src={inclusiveImage2.imageUrl} alt={inclusiveImage2.description} fill className="object-cover" data-ai-hint={inclusiveImage2.imageHint}/>
-                    </div>
-                  )}
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2"><User className="text-primary"/>For Program Participants</CardTitle>
-                  </CardHeader>
-                  <CardContent className="flex-grow">
-                    <p className="text-[17px] md:text-lg leading-relaxed text-foreground/80">Our Women Empowerment Program — {brand.programName} — is exclusively designed for women participants.</p>
-                  </CardContent>
-                </Card>
-                <Card className="flex flex-col shadow-lg">
-                  {inclusiveImage4 && (
-                    <div className="relative h-56 w-full">
-                      <Image src={inclusiveImage4.imageUrl} alt={inclusiveImage4.description} fill className="object-cover" data-ai-hint={inclusiveImage4.imageHint}/>
-                    </div>
-                  )}
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2"><UserCheck className="text-primary"/>For Early Core Contributors</CardTitle>
-                  </CardHeader>
-                  <CardContent className="flex-grow">
-                    <p className="text-[17px] md:text-lg leading-relaxed text-foreground/80">Passionate individuals of all genders can join as Early Core Contributors to help build and shape our platform.</p>
-                  </CardContent>
-                </Card>
-                 <Card className="flex flex-col shadow-lg">
-                  {inclusiveImage3 && (
-                    <div className="relative h-56 w-full">
-                      <Image src={inclusiveImage3.imageUrl} alt={inclusiveImage3.description} fill className="object-cover" data-ai-hint={inclusiveImage3.imageHint}/>
-                    </div>
-                  )}
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2"><Rocket className="text-primary"/>For Future Activities</CardTitle>
-                  </CardHeader>
-                  <CardContent className="flex-grow">
-                    <p className="text-[17px] md:text-lg leading-relaxed text-foreground/80">Future Hackathons, Collaborative Projects, and Community Events will be open to all genders, fostering a diverse ecosystem.</p>
-                  </CardContent>
-                </Card>
-              </div>
-            </section>
             <Separator />
             <div id="join-us" className="rounded-xl py-12 relative overflow-hidden scroll-mt-24">
                <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/10 via-white/0 to-white/0"></div>

@@ -16,13 +16,18 @@ export const metadata: Metadata = {
       'Every Woman Has a Story. Your Journey Can Inspire Another Woman. Read and share real journeys in The Story Circle.',
     type: 'website',
     url: '/herstory',
-    images: [{ url: '/assets/herstory-hero.jpg', alt: 'Three women collaborating and sharing stories' }],
+    images: [
+      {
+        url: '/assets/herstory-hero.webp',
+        alt: 'Illustrated collage of nine diverse women archetypes representing HerStory by SheCodesHerWays',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'HerStory — SheCodesHerWays',
     description: 'Every Woman Has a Story. Read and share inspiring journeys in The Story Circle.',
-    images: ['/assets/herstory-hero.jpg'],
+    images: ['/assets/herstory-hero.webp'],
   },
 };
 

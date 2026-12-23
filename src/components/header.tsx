@@ -20,6 +20,7 @@ const navLinks = [
   { href: '/sangini-udaan', label: 'Our Program' },
   { href: '/entrepreneur-path', label: 'Entrepreneur Path' },
   { href: '/knowledge-hub', label: 'Knowledge Hub' },
+  { href: '/courses', label: 'Academy' },
   { href: '/herstory', label: 'HerStory' },
   { href: '/blog', label: 'Our Blogs' },
 ];
@@ -36,69 +37,96 @@ export default function Header() {
   const [aboutMobileOpen, setAboutMobileOpen] = useState(false);
   const [communityOpen, setCommunityOpen] = useState(false);
 
-  const isNavActive = (href: string) =>
-    href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`);
+  const isNavActive = (href: string) => {
+    if (href === '/') return pathname === '/';
+    if (href === '/courses') {
+      return (
+        pathname === '/courses' ||
+        pathname.startsWith('/courses/') ||
+        pathname.startsWith('/learn/') ||
+        pathname.startsWith('/certificate/')
+      );
+    }
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
 
   return (
     <>
       <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-        <div className="container mx-auto flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
-          <Logo />
-          <nav className="hidden items-center space-x-3 xl:space-x-5 font-medium lg:flex">
-            {navLinks.map((link) => {
-              const active = isNavActive(link.href);
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  aria-current={active ? 'page' : undefined}
+        <div className="flex h-16 w-full items-center justify-between gap-3 px-4 sm:px-6 xl:px-5 2xl:px-8">
+          <div className="flex items-center gap-8 xl:gap-10 2xl:gap-14 min-w-0">
+            <Logo />
+            <nav className="hidden items-center gap-3 2xl:gap-5 font-medium xl:flex">
+              {navLinks.map((link) => {
+                const active = isNavActive(link.href);
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    aria-current={active ? 'page' : undefined}
+                    className={cn(
+                      'flex items-center gap-2 text-[15px] 2xl:text-lg transition-colors whitespace-nowrap shrink-0 py-1 border-b-2',
+                      active
+                        ? 'text-primary font-semibold border-primary'
+                        : 'text-foreground/85 border-transparent hover:text-primary'
+                    )}
+                  >
+                    {link.label}
+                  </Link>
+                );
+              })}
+            </nav>
+          </div>
+
+          <div className="flex items-center gap-2 2xl:gap-3 shrink-0">
+            <div className="hidden xl:flex items-center gap-2 2xl:gap-3">
+              <DropdownMenu>
+                <DropdownMenuTrigger
                   className={cn(
-                    'flex items-center gap-2 text-[13px] xl:text-sm transition-colors whitespace-nowrap shrink-0 py-1 border-b-2',
-                    active
+                    'flex items-center gap-1 text-base 2xl:text-lg font-medium transition-colors whitespace-nowrap shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm px-2 py-1 border-b-2',
+                    aboutLinks.some((item) => isNavActive(item.href))
                       ? 'text-primary font-semibold border-primary'
-                      : 'text-foreground/80 border-transparent hover:text-primary'
+                      : 'text-foreground/85 border-transparent hover:text-primary'
                   )}
                 >
-                  {link.label}
-                </Link>
-              );
-            })}
+                  <span>About</span>
+                  <ChevronDown className="h-4 w-4 opacity-75" />
+                </DropdownMenuTrigger>
+                <DropdownMenuContent
+                  align="end"
+                  sideOffset={8}
+                  className="w-44 rounded-xl border border-border/70 bg-white/95 backdrop-blur-md p-1.5 shadow-lg"
+                >
+                  {aboutLinks.map((item) => (
+                    <DropdownMenuItem key={item.href} asChild className="cursor-pointer rounded-lg px-3 py-2 text-sm font-medium">
+                      <Link href={item.href} className="w-full">
+                        {item.label}
+                      </Link>
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
 
-            <DropdownMenu>
-              <DropdownMenuTrigger className="flex items-center gap-1 text-[13px] xl:text-sm text-foreground/80 transition-colors hover:text-primary whitespace-nowrap shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm py-1">
-                <span>About</span>
-                <ChevronDown className="h-3.5 w-3.5 opacity-75" />
-              </DropdownMenuTrigger>
-              <DropdownMenuContent
-                align="end"
-                sideOffset={8}
-                className="w-44 rounded-xl border border-border/70 bg-white/95 backdrop-blur-md p-1.5 shadow-lg"
+              <Button
+                asChild
+                variant="outline"
+                className="rounded-full text-[15px] 2xl:text-base font-semibold border-primary/30 hover:bg-primary/10 whitespace-nowrap px-3.5 2xl:px-4"
               >
-                {aboutLinks.map((item) => (
-                  <DropdownMenuItem key={item.href} asChild className="cursor-pointer rounded-lg px-3 py-2 text-sm font-medium">
-                    <Link href={item.href} className="w-full">
-                      {item.label}
-                    </Link>
-                  </DropdownMenuItem>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </nav>
-          <div className="flex items-center gap-3">
-            <div className="hidden lg:flex items-center gap-2">
-              <Button asChild variant="outline" className="rounded-full font-semibold border-primary/30 hover:bg-primary/10 whitespace-nowrap">
                 <Link href="/member">
                   Become a Member
                 </Link>
               </Button>
-              <Button onClick={() => setCommunityOpen(true)} className="rounded-full shadow-md bg-primary text-primary-foreground hover:bg-primary/90 font-bold whitespace-nowrap">
+              <Button
+                onClick={() => setCommunityOpen(true)}
+                className="rounded-full text-[15px] 2xl:text-base shadow-md bg-primary text-primary-foreground hover:bg-primary/90 font-bold whitespace-nowrap px-3.5 2xl:px-4"
+              >
                 <Users className="mr-2 h-4 w-4" />
                 Join Community
               </Button>
             </div>
             
             <Sheet open={open} onOpenChange={setOpen}>
-              <SheetTrigger asChild className="lg:hidden">
+              <SheetTrigger asChild className="xl:hidden">
                 <Button variant="outline" size="icon">
                   <Menu className="h-5 w-5" />
                   <span className="sr-only">Open menu</span>

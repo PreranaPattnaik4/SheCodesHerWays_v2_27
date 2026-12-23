@@ -24,7 +24,8 @@ export default function Footer() {
           <div className="text-center lg:text-left">
             <p className="font-semibold">Quick Links</p>
             <nav className="mt-4 grid grid-cols-2 gap-2 text-sm text-secondary-foreground/80">
-              <Link href="/learning-academy" className="transition-colors hover:text-primary">Learning Academy</Link>
+              <Link href="/courses" className="transition-colors hover:text-primary">SheCodesHerWays Academy</Link>
+              <Link href="/learning-academy" className="transition-colors hover:text-primary">Tutorial Library</Link>
               <Link href="/entrepreneur-path" className="transition-colors hover:text-primary">Entrepreneur Path</Link>
               <Link href="/herstory" className="transition-colors hover:text-primary">HerStory</Link>
               <Link href="/about" className="transition-colors hover:text-primary">About Us</Link>

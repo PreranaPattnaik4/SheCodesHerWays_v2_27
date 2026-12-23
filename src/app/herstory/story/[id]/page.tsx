@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: StoryPageProps): Promise<Meta
     story.excerpt || `Read "${story.title}" by ${story.authorName} on HerStory by SheCodesHerWays.`;
   const ogImages = isSafeHttpUrl(story.imageUrl)
     ? [{ url: story.imageUrl, alt: story.title }]
-    : [{ url: '/assets/herstory-hero.jpg', alt: 'HerStory by SheCodesHerWays' }];
+    : [{ url: '/assets/herstory-hero.webp', alt: 'HerStory by SheCodesHerWays' }];
 
   return {
     title: `${story.title} | HerStory — SheCodesHerWays`,

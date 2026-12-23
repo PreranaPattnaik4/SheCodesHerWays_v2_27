@@ -4,7 +4,11 @@ import type {NextConfig} from 'next';
 const nextConfig: NextConfig = {
   /* config options here */
   output: 'standalone',
-  allowedDevOrigins: ['*.run.app', 'localhost:3000'],
+  allowedDevOrigins: ['*.run.app', '*.asia-east1.run.app', 'localhost:3000'],
+  experimental: {
+    cpus: 1,
+    webpackMemoryOptimizations: true,
+  },
   typescript: {
     ignoreBuildErrors: true,
   },
