@@ -21,7 +21,6 @@ const navLinks = [
   { href: '/entrepreneur-path', label: 'Entrepreneur Path' },
   { href: '/knowledge-hub', label: 'Knowledge Hub' },
   { href: '/herstory', label: 'HerStory' },
-  { href: '/ai-coaching', label: 'AI Coaching' },
   { href: '/blog', label: 'Our Blogs' },
 ];
 
